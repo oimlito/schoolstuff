@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dein digitaler Passwort-Tresor – Anleitung zur Passwörter-App | Frauenlob-Gymnasium Mainz</title>
+
+  <!-- Google Fonts: Open Sans & Fira Code (analog zur iPad-Ersteinrichtung) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Open Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            mono: ['"Fira Code"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            fg: {
+              petrol: '#006D84',
+              petrolDark: '#005265',
+              petrolLight: '#E6F3F6',
+              petrolSoft: '#F2F9FB',
+              iosBlue: '#007AFF',
+              warn: '#D9381E',
+              warnBg: '#FEF2F0',
+              success: '#1E8E3E',
+              successBg: '#ECFDF3'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Frauenlob-Gymnasium Corporate Briefkopf */
+    .frauenlob-lettering {
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+    .mainz-lettering {
+      letter-spacing: 0.32em;
+      font-weight: 400;
+    }
+
+    /* iPad 11. Generation All-Screen Mockup (kein Home-Button, Touch ID oben) */
+    .ipad-gen11-frame {
+      position: relative;
+      background: #1c1e22;
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow:
+        0 14px 30px -10px rgba(15, 23, 42, 0.32),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+    }
+    .ipad-top-button {
+      position: absolute;
+      top: -4px;
+      right: 26px;
+      width: 34px;
+      height: 4px;
+      background: #475569;
+      border-radius: 4px 4px 0 0;
+    }
+    .ipad-top-button.touch-id-highlight {
+      background: #007AFF;
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.35), 0 0 12px rgba(0, 122, 255, 0.8);
+      animation: touchIdPulse 1.8s infinite;
+    }
+    @keyframes touchIdPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.35), 0 0 8px rgba(0, 122, 255, 0.7); }
+      50% { box-shadow: 0 0 0 6px rgba(0, 122, 255, 0.15), 0 0 14px rgba(0, 122, 255, 0.95); }
+    }
+    .ipad-vol-buttons {
+      position: absolute;
+      right: -4px;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ipad-vol-buttons span {
+      display: block;
+      width: 4px;
+      height: 18px;
+      background: #475569;
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* iPadOS Bildschirmhintergründe */
+    .ipados-wallpaper {
+      background: linear-gradient(135deg, #0ea5e9 0%, #006D84 42%, #1d4ed8 78%, #312e81 100%);
+      border-radius: 13px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .ipados-app-screen {
+      background: #f2f2f7;
+      border-radius: 13px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .ipados-dialog {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+      color: #0f172a;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+    }
+    .home-indicator {
+      width: 34%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      margin: 6px auto 2px auto;
+    }
+    .home-indicator-dark {
+      width: 34%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.25);
+      margin: 6px auto 2px auto;
+    }
+
+    /* Pulsierende Klickziele in den iPad-Mockups */
+    .tap-target {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tap-target:hover {
+      transform: scale(1.015);
+    }
+    .tap-pulse-ring {
+      position: absolute;
+      inset: -3px;
+      border-radius: inherit;
+      border: 2px solid #007AFF;
+      pointer-events: none;
+      animation: tapPulse 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+    .tap-pulse-ring.warn-ring {
+      border-color: #D9381E;
+    }
+    .tap-pulse-ring.success-ring {
+      border-color: #1E8E3E;
+    }
+    @keyframes tapPulse {
+      0% { transform: scale(0.99); opacity: 0.9; }
+      70% { transform: scale(1.04); opacity: 0; }
+      100% { transform: scale(1.04); opacity: 0; }
+    }
+
+    /* Erledigt-Zustand der Schritt-Karten */
+    /* =====================================================================
+       SCHRITT-FÜR-SCHRITT-FREISCHALTUNG (LOCK / CURRENT / UNLOCK)
+       ===================================================================== */
+    .step-card {
+      position: relative;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, opacity 0.25s ease, transform 0.2s ease;
+    }
+    .step-card.is-current {
+      border-color: #006D84 !important;
+      box-shadow: 0 0 0 3px rgba(0, 109, 132, 0.18), 0 12px 26px -10px rgba(0, 109, 132, 0.26);
+    }
+    .step-card.is-completed .tap-pulse-ring,
+    .step-card.is-locked .tap-pulse-ring {
+      display: none !important;
+    }
+    .step-card.is-locked .touch-id-highlight {
+      animation: none !important;
+      box-shadow: none !important;
+      background: #475569 !important;
+    }
+    .step-card.is-locked {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      user-select: none;
+    }
+    .step-card.is-locked > :not(.step-lock-overlay) {
+      opacity: 0.42;
+      filter: grayscale(0.65);
+      pointer-events: none;
+    }
+    .step-lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      border-radius: inherit;
+      background: rgba(248, 250, 252, 0.35);
+      backdrop-filter: blur(1.2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: not-allowed;
+    }
+    .step-lock-pill {
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.42);
+      max-width: 260px;
+    }
+    .step-lock-pill-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+    .step-card.is-shaking {
+      animation: lockShake 0.36s ease-in-out;
+    }
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-4px); }
+      88% { transform: translateX(3px); }
+    }
+    .step-card.just-unlocked {
+      animation: unlockPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes unlockPop {
+      0% { transform: scale(0.985); box-shadow: 0 0 0 0 rgba(0, 109, 132, 0.45); }
+      55% { transform: scale(1.01); box-shadow: 0 0 0 8px rgba(0, 109, 132, 0.12); }
+      100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(0, 109, 132, 0.18); }
+    }
+
+    .step-card.is-completed {
+      border-color: #1E8E3E !important;
+      background-color: #f9fefb;
+    }
+    .step-card.is-completed .step-badge {
+      background-color: #1E8E3E !important;
+    }
+
+    /* iOS Toggle Switch */
+    .ios-switch {
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      background: #34C759;
+      position: relative;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .ios-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+
+    /* =====================================================================
+       SAFE-SCHLIESS-ANIMATION (ENDANIMATION)
+       ===================================================================== */
+    .safe-stage {
+      perspective: 900px;
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 14px auto;
+      position: relative;
+    }
+    .safe-body {
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #334155 0%, #1e293b 55%, #0f172a 100%);
+      padding: 13px;
+      box-shadow:
+        0 20px 35px -10px rgba(15, 23, 42, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.2),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.5);
+      position: relative;
+      border: 2px solid #475569;
+    }
+    .safe-body.is-impact {
+      animation: safeThud 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    @keyframes safeThud {
+      0% { transform: scale(1); }
+      30% { transform: scale(0.965, 0.985) translateY(2px); }
+      65% { transform: scale(1.015, 1.005) translateY(-1px); }
+      100% { transform: scale(1); }
+    }
+
+    /* Innenraum des Safes (sichtbar bevor die Tür zuklappt) */
+    .safe-interior {
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      background: radial-gradient(circle at 50% 45%, #1e293b 0%, #090d16 100%);
+      box-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.85);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* Tresortür mit 3D-Scharnier links */
+    .safe-door {
+      position: absolute;
+      inset: 13px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #64748b 0%, #475569 38%, #334155 100%);
+      border: 2px solid #94a3b8;
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.35),
+        inset 0 -3px 6px rgba(15, 23, 42, 0.55),
+        6px 0 18px rgba(0, 0, 0, 0.45);
+      transform-origin: left center;
+      transform: rotateY(-76deg);
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .safe-door.is-closing {
+      animation: doorSwingShut 0.65s cubic-bezier(0.22, 0.88, 0.32, 1) forwards;
+    }
+    @keyframes doorSwingShut {
+      0% { transform: rotateY(-78deg); }
+      82% { transform: rotateY(3deg); }
+      100% { transform: rotateY(0deg); }
+    }
+
+    /* Scharniere links außen */
+    .safe-hinge {
+      position: absolute;
+      left: 5px;
+      width: 10px;
+      height: 26px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #94a3b8, #475569);
+      border: 1px solid #334155;
+      z-index: 25;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+    .safe-hinge.top { top: 34px; }
+    .safe-hinge.bottom { bottom: 34px; }
+
+    /* Seitliche Stahlbolzen, die beim Verriegeln ausfahren */
+    .safe-bolt {
+      position: absolute;
+      right: -2px;
+      width: 12px;
+      height: 16px;
+      border-radius: 3px 0 0 3px;
+      background: linear-gradient(180deg, #e2e8f0, #94a3b8);
+      border: 1px solid #475569;
+      transform: translateX(0);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 5;
+    }
+    .safe-bolt.b1 { top: 32px; }
+    .safe-bolt.b2 { top: 75px; }
+    .safe-bolt.b3 { bottom: 32px; }
+    .safe-door.is-locked .safe-bolt {
+      transform: translateX(7px);
+      background: linear-gradient(180deg, #86efac, #1E8E3E);
+      border-color: #166534;
+    }
+
+    /* Status-LED oben auf der Tresortür */
+    .safe-led {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
+      border: 1.5px solid rgba(255,255,255,0.6);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+      z-index: 10;
+    }
+    .safe-door.is-locked .safe-led {
+      background: #22c55e;
+      box-shadow: 0 0 12px #22c55e, 0 0 22px rgba(34, 197, 94, 0.8);
+    }
+
+    /* Dreh-Handrad in der Mitte der Tür */
+    .safe-wheel {
+      width: 96px;
+      height: 96px;
+      position: relative;
+      z-index: 10;
+      transform: rotate(0deg);
+    }
+    .safe-wheel.is-spinning {
+      animation: wheelLockSpin 0.65s cubic-bezier(0.45, 0.05, 0.2, 1.15) forwards;
+    }
+    @keyframes wheelLockSpin {
+      0% { transform: rotate(0deg); }
+      75% { transform: rotate(380deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Metallischer Glanz-Streifen beim Verriegeln */
+    .safe-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.42) 50%, transparent 75%);
+      transform: translateX(-130%);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .safe-door.is-locked .safe-shine {
+      animation: metalShine 0.65s ease-out forwards;
+    }
+    @keyframes metalShine {
+      0% { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
+
+    /* Grüner Sicherheits-Aura-Ring hinter dem Safe */
+    .safe-glow {
+      position: absolute;
+      inset: -14px;
+      border-radius: 36px;
+      background: radial-gradient(circle, rgba(30, 142, 62, 0.38) 0%, rgba(0, 109, 132, 0.14) 55%, transparent 75%);
+      opacity: 0;
+      transform: scale(0.82);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .safe-glow.is-active {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    /* Slogan "safe." Pop-In */
+    .safe-slogan {
+      opacity: 0;
+      transform: scale(0.72) translateY(10px);
+      transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .safe-slogan.is-visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+    .safe-status-pill {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.35s ease;
+    }
+    .safe-status-pill.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Saubere Druckansicht */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .step-card { break-inside: avoid; box-shadow: none !important; }
+      .step-card.is-locked > :not(.step-lock-overlay) { opacity: 1 !important; filter: none !important; }
+      .step-lock-overlay { display: none !important; }
+      .tap-pulse-ring { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+  <!-- =====================================================================
+       1. SCHUL-BRIEFKOPF (FRAUENLOB-GYMNASIUM MAINZ)
+       ===================================================================== -->
+  <header class="bg-white border-b border-slate-200 py-4 sm:py-5 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col items-center justify-center text-center">
+      <div class="flex items-center justify-center gap-3 sm:gap-5">
+        <span class="frauenlob-lettering text-xl sm:text-3xl md:text-4xl text-slate-900 tracking-[0.26em] pl-[0.26em]">
+          FRAUENLOB
+        </span>
+
+        <!-- Runde Petrol-Plakette mit Gelehrten- & Buch-Illustration -->
+        <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-fg-petrol flex items-center justify-center shadow-md shrink-0 ring-4 ring-fg-petrolLight" title="Frauenlob-Gymnasium Mainz">
+          <svg class="w-9 h-9 sm:w-12 sm:h-12 text-white" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 16L31 12L40 15.5L30 19L20 16Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 18V25C24 28.5 26.8 31 30 31C33.2 31 36 28.5 36 25V18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M28 23.5C28 23.5 29.5 24.5 31 23.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M16 40C16 34.5 21.5 32 28 32H33" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M17 41.5L29 44" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M32 36L41 38.5V51L32 48.5V36Z" fill="rgba(255,255,255,0.12)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M50 36L41 38.5V51L50 48.5V36Z" fill="rgba(255,255,255,0.12)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M32 51L41 53.5L50 51" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <span class="frauenlob-lettering text-xl sm:text-3xl md:text-4xl text-slate-900 tracking-[0.26em] pl-[0.26em]">
+          GYMNASIUM
+        </span>
+      </div>
+      <div class="mainz-lettering text-xs sm:text-sm md:text-base text-slate-700 mt-1.5 pl-[0.32em]">
+        Mainz
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. STICKY TOP-NAVIGATION & FORTSCHRITTS-TRACKER
+       ===================================================================== -->
+  <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-fg-petrol shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Fortschrittsanzeige -->
+      <div class="flex items-center gap-3 flex-1 min-w-[230px]">
+        <div class="w-10 h-10 rounded-xl bg-fg-petrolLight text-fg-petrol font-bold font-mono text-xs flex items-center justify-center shrink-0 border border-fg-petrol/20" id="progressPercentBadge">
+          0%
+        </div>
+        <div class="flex-1 max-w-xs">
+          <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+            <span>Passwort-Führerschein</span>
+            <span id="progressCounterText" class="font-mono text-fg-petrol">0 / 10 erledigt</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="h-full bg-fg-petrol transition-all duration-300 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sprungmarken -->
+      <nav class="hidden lg:flex items-center gap-1.5 text-xs font-semibold">
+        <a href="#sektion-start" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-fg-petrolLight hover:text-fg-petrol transition">
+          1. Tresor starten (1–4)
+        </a>
+        <a href="#sektion-schulalltag" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-fg-petrolLight hover:text-fg-petrol transition">
+          2. Schul-Logins (5–7)
+        </a>
+        <a href="#sektion-sicherheit" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-fg-petrolLight hover:text-fg-petrol transition">
+          3. Sicherer Profi (8–10)
+        </a>
+        <a href="#sektion-uebung" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-fg-petrolLight hover:text-fg-petrol transition">
+          🧪 Tester &amp; Quiz
+        </a>
+      </nav>
+
+      <!-- Aktions-Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleAllSteps()" id="toggleAllBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-fg-petrol text-fg-petrol hover:bg-fg-petrol hover:text-white transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <span>Alle abhaken</span>
+        </button>
+        <button onclick="window.print()" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 transition flex items-center gap-1" title="Anleitung drucken oder als PDF speichern">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span class="hidden sm:inline">PDF / Druck</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. HAUPTINHALT
+       ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 flex-1 w-full">
+
+    <!-- Titel-Banner -->
+    <div class="bg-gradient-to-r from-fg-petrol to-fg-petrolDark text-white rounded-2xl p-6 sm:p-8 shadow-md mb-6 relative overflow-hidden">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-mono mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+            <span>iPad-Führerschein • Apple Passwörter-App (iPadOS)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight flex items-center gap-3 flex-wrap">
+            <span>Dein digitaler Passwort-Tresor</span>
+          </h1>
+          <p class="text-white/90 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+            Mit der <strong>Passwörter-App</strong> auf deinem Schul-iPad musst du dir komplizierte Passwörter nicht alle im Kopf merken – dein iPad schließt sie wie in einem Tresor ein und tippt sie für <strong>itslearning</strong>, <strong>WebUntis</strong> und <strong>OneDrive</strong> automatisch für dich ein!
+          </p>
+        </div>
+
+        <!-- Tipp: Direkt in den Mockups klicken -->
+        <div class="bg-white/10 border border-white/20 rounded-xl p-3.5 text-xs sm:text-sm max-w-xs shrink-0 backdrop-blur-sm">
+          <div class="font-bold flex items-center gap-1.5 mb-1">
+            <span>💡 Schritt für Schritt:</span>
+          </div>
+          <p class="text-white/85 leading-relaxed">
+            Klicke direkt auf das <span class="underline decoration-sky-300 font-semibold">pulsierende Feld im iPad</span> oder auf „Erledigt“. Jeder nächste Schritt wird erst freigeschaltet, wenn der vorige fertig ist! <em>(Übungen &amp; Eltern-Infos sind immer frei.)</em>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kurz-Überblick: Deine 3 wichtigsten Schul-Zugänge -->
+    <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider font-semibold text-fg-petrol bg-fg-petrolLight px-2.5 py-0.5 rounded-md">
+            Wofür brauchst du die App in Klasse 5?
+          </span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 mt-1">
+            Diese 3 Schul-Zugänge gehören sofort in deinen Passwort-Tresor:
+          </h2>
+        </div>
+        <span class="text-xs text-slate-500 font-medium">
+          📄 Halte deinen Schul-Zugangsdaten-Zettel bereit!
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <!-- itslearning -->
+        <div class="p-3.5 rounded-xl bg-fg-petrolSoft border border-fg-petrol/20 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-orange-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+            its
+          </div>
+          <div>
+            <div class="font-bold text-slate-900 text-sm">1. itslearning</div>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+              Deine digitale Lernplattform für Aufgaben &amp; Materialien. Anmeldung über <strong>Microsoft 365</strong> mit deiner Schul-E-Mail (<code class="font-mono text-[11px] text-fg-petrol">...@frauenlob.de</code>).
+            </p>
+          </div>
+        </div>
+
+        <!-- OneDrive -->
+        <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-600 text-white font-bold text-lg flex items-center justify-center shrink-0 shadow-sm">
+            ☁️
+          </div>
+          <div>
+            <div class="font-bold text-slate-900 text-sm">2. OneDrive</div>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+              Dein Schul-Cloudspeicher für Dokumente &amp; Referate. Praktisch: Du nutzt hier <strong>genau dieselbe</strong> <code class="font-mono text-[11px] text-fg-petrol">@frauenlob.de</code>-Anmeldung wie bei itslearning!
+            </p>
+          </div>
+        </div>
+
+        <!-- WebUntis -->
+        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+            WU
+          </div>
+          <div>
+            <div class="font-bold text-slate-900 text-sm">3. WebUntis</div>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+              Dein Stunden- und Vertretungsplan. Hat oft einen eigenen Zugang – den kannst du ebenfalls super einfach in der Passwörter-App speichern!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TEIL I: DEINEN TRESOR STARTKLAR MACHEN (SCHRITTE 1 BIS 4)
+         ===================================================================== -->
+    <section id="sektion-start" class="mb-12 scroll-mt-20">
+      <div class="flex items-center justify-between border-b-2 border-fg-petrol pb-3 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-fg-petrol text-white font-bold flex items-center justify-center text-sm">I</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Deinen Tresor startklar machen</h2>
+            <p class="text-xs sm:text-sm text-slate-500">App öffnen, automatisches Ausfüllen einschalten und deinen Tresor kennenlernen</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-block text-xs font-mono bg-fg-petrolLight text-fg-petrol px-3 py-1 rounded-full font-semibold">
+          Schritte 1 – 4
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- ===============================================================
+             SCHRITT 1: Die App „Passwörter“ finden & öffnen
+             =============================================================== -->
+        <article class="step-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between" data-step="1" id="step-card-1">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="step-badge w-8 h-8 rounded-full bg-fg-petrol text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">App „Passwörter“ finden &amp; öffnen</h3>
+              </div>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-slate-600 hover:text-fg-petrol bg-slate-100 px-2.5 py-1.5 rounded-lg">
+                <input type="checkbox" class="step-checkbox w-4 h-4 accent-fg-success rounded cursor-pointer" onchange="toggleStep(1, this.checked)">
+                <span>Erledigt</span>
+              </label>
+            </div>
+
+            <!-- iPad Gen 11 Mockup: Home-Bildschirm mit Passwörter-Icon -->
+            <div class="ipad-gen11-frame mb-4">
+              <div class="ipad-top-button touch-id-highlight" title="Touch ID Einschaltknopf oben"></div>
+              <div class="ipad-vol-buttons"><span></span><span></span></div>
+
+              <div class="ipados-wallpaper px-3.5 py-2.5">
+                <!-- Statusleiste -->
+                <div class="flex justify-between items-center text-[10px] text-white/95 font-medium">
+                  <span>09:41  Mo., 1. Sept.</span>
+                  <span class="flex items-center gap-1">
+                    <span class="bg-sky-500/80 text-white px-1.5 py-0.5 rounded text-[8.5px] font-bold">↑ Touch ID oben</span>
+                    <span>🛜 100 % 🔋</span>
+                  </span>
+                </div>
+
+                <!-- App-Grid im Frauenlob-Look -->
+                <div class="grid grid-cols-4 gap-3 my-4 px-2 text-center text-[9.5px] text-white font-medium">
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-11 h-11 rounded-xl bg-white text-orange-500 font-extrabold text-sm flex items-center justify-center shadow">its</div>
+                    <span class="drop-shadow">itslearning</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500 text-white font-extrabold text-sm flex items-center justify-center shadow">WU</div>
+                    <span class="drop-shadow">WebUntis</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-11 h-11 rounded-xl bg-sky-600 text-white text-lg flex items-center justify-center shadow">☁️</div>
+                    <span class="drop-shadow">OneDrive</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white text-lg flex items-center justify-center shadow">🎓</div>
+                    <span class="drop-shadow">Schüler</span>
+                  </div>
+
+                  <!-- Zeile 2 mit pulsierender Passwörter-App -->
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-11 h-11 rounded-xl bg-slate-700 text-white text-lg flex items-center justify-center shadow">⚙️</div>
+                    <span class="drop-shadow">Einstellungen</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-11 h-11 rounded-xl bg-blue-500 text-white text-lg flex items-center justify-center shadow">🧭</div>
+                    <span class="drop-shadow">Safari</span>
+                  </div>
+
+                  <!-- Ziel-App: Passwörter (3 bunte Schlüssel) -->
+                  <div onclick="toggleStep(1, true)" class="tap-target flex flex-col items-center gap-1 p-1 -m-1 rounded-2xl bg-white/15">
+                    <div class="w-11 h-11 rounded-xl bg-white shadow-lg flex items-center justify-center relative overflow-hidden border border-slate-200">
+                      <!-- Apple Passwörter 3-Schlüssel-SVG -->
+                      <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="10" cy="11" r="4" stroke="#F59E0B" stroke-width="2.5"/>
+                        <path d="M10 15V28M10 23H13.5M10 26.5H12.5" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="18" cy="10" r="4" stroke="#3B82F6" stroke-width="2.5"/>
+                        <path d="M18 14V28M18 22H21.5M18 25.5H20.5" stroke="#3B82F6" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="26" cy="11" r="4" stroke="#10B981" stroke-width="2.5"/>
+                        <path d="M26 15V28M26 23H29.5M26 26.5H28.5" stroke="#10B981" stroke-width="2.4" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                    <span class="font-bold text-white drop-shadow">Passwörter</span>
+                    <span class="tap-pulse-ring"></span>
+                  </div>
+
+                  <div class="flex flex-col items-center gap-1">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-500 text-white text-lg flex items-center justify-center shadow">📁</div>
+                    <span class="drop-shadow">Dateien</span>
+                  </div>
+                </div>
+
+                <!-- Dock -->
+                <div class="bg-white/25 backdrop-blur-md rounded-2xl px-4 py-1.5 mx-auto flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center text-xs">🧭</span>
+                  <span class="w-7 h-7 rounded-lg bg-yellow-400 flex items-center justify-center text-xs">📝</span>
+                  <span class="w-7 h-7 rounded-lg bg-red-500 flex items-center justify-center text-xs">📅</span>
+                  <span class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-xs">🧮</span>
+                </div>
+                <div class="home-indicator"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <p class="font-semibold text-slate-900 mb-1">Tippe auf das Symbol mit den drei bunten Schlüsseln.</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Findest du die App nicht sofort? Streiche in der Bildschirmmitte kurz nach unten und tippe <strong>„Passwörter“</strong> ein. Der Tresor öffnet sich nur mit deinem <strong>Fingerabdruck (Touch ID im oberen Einschaltknopf)</strong> oder deinem <strong>iPad-Code</strong>.
+            </p>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             SCHRITT 2: „Automatisches Ausfüllen“ einschalten (WICHTIG!)
+             =============================================================== -->
+        <article class="step-card bg-white rounded-2xl p-5 shadow-sm border-2 border-fg-warn/70 flex flex-col justify-between" data-step="2" id="step-card-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="step-badge w-8 h-8 rounded-full bg-fg-warn text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <h3 class="font-bold text-base sm:text-lg text-slate-900 leading-tight">„Automatisches Ausfüllen“ aktivieren</h3>
+                  <span class="text-[11px] font-bold text-fg-warn uppercase tracking-wider">⚠️ Wichtigster Schritt beim ersten Start!</span>
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-slate-600 hover:text-fg-petrol bg-slate-100 px-2.5 py-1.5 rounded-lg">
+                <input type="checkbox" class="step-checkbox w-4 h-4 accent-fg-success rounded cursor-pointer" onchange="toggleStep(2, this.checked)">
+                <span>Erledigt</span>
+              </label>
+            </div>
+
+            <!-- iPad Gen 11 Mockup: Startdialog Automatisches Ausfüllen -->
+            <div class="ipad-gen11-frame mb-4">
+              <div class="ipad-top-button"></div>
+              <div class="ipad-vol-buttons"><span></span><span></span></div>
+
+              <div class="ipados-app-screen px-4 py-3 bg-slate-200">
+                <div class="flex justify-between text-[9.5px] text-slate-600 font-medium">
+                  <span>09:41</span>
+                  <span>🛜 100 % 🔋</span>
+                </div>
+
+                <div class="ipados-dialog max-w-[295px] my-auto text-center py-4 px-4">
+                  <div class="w-11 h-11 mx-auto rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center mb-2 shadow-sm">
+                    <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                      <circle cx="10" cy="11" r="4" stroke="#F59E0B" stroke-width="2.5"/>
+                      <path d="M10 15V28M10 23H13.5" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+                      <circle cx="18" cy="10" r="4" stroke="#3B82F6" stroke-width="2.5"/>
+                      <path d="M18 14V28M18 22H21.5" stroke="#3B82F6" stroke-width="2.4" stroke-linecap="round"/>
+                      <circle cx="26" cy="11" r="4" stroke="#10B981" stroke-width="2.5"/>
+                      <path d="M26 15V28M26 23H29.5" stroke="#10B981" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+
+                  <div class="font-bold text-xs text-slate-900">Automatisches Ausfüllen aktivieren?</div>
+                  <p class="text-[9.5px] text-slate-500 mt-1 mb-3 leading-snug">
+                    Dein iPad kann Passwörter sicher speichern und sie bei Websites und Apps automatisch für dich eintragen.
+                  </p>
+
+                  <div onclick="toggleStep(2, true)" class="tap-target bg-fg-iosBlue text-white font-bold text-[10.5px] py-2 px-3 rounded-xl shadow-sm">
+                    <span>„Automatisch ausfüllen“ aktivieren</span>
+                    <span class="tap-pulse-ring"></span>
+                  </div>
+
+                  <div class="mt-2.5 text-[10px] text-slate-400 flex items-center justify-center gap-1.5">
+                    <span class="line-through">Später</span>
+                    <span class="text-[9px] font-bold text-fg-warn bg-fg-warnBg px-1.5 py-0.5 rounded">← Nicht antippen!</span>
+                  </div>
+                </div>
+
+                <div class="home-indicator-dark"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-sm text-slate-700 bg-fg-warnBg p-3.5 rounded-xl border border-fg-warn/30">
+            <p class="font-bold text-fg-warn mb-1">Tippe unbedingt auf den blauen Knopf!</p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Nur wenn du <strong>„Automatisch ausfüllen“ aktivieren</strong> wählst, fragt dich dein iPad beim Einloggen, ob es dein Passwort merken soll. Falls danach eine Frage zu <strong>Mitteilungen</strong> erscheint, tippe auf <strong>„Erlauben“</strong>.
+            </p>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             SCHRITT 3: Erster Blick in deinen Tresor (Interaktive Kacheln!)
+             =============================================================== -->
+        <article class="step-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between" data-step="3" id="step-card-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="step-badge w-8 h-8 rounded-full bg-fg-petrol text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h3 class="font-bold text-base sm:text-lg text-slate-900 leading-tight">Dein Tresor im Überblick</h3>
+                  <span class="text-[11px] text-fg-petrol font-semibold">👆 Tippe die 6 Kacheln im iPad an!</span>
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-slate-600 hover:text-fg-petrol bg-slate-100 px-2.5 py-1.5 rounded-lg">
+                <input type="checkbox" class="step-checkbox w-4 h-4 accent-fg-success rounded cursor-pointer" onchange="toggleStep(3, this.checked)">
+                <span>Erledigt</span>
+              </label>
+            </div>
+
+            <!-- iPad Gen 11 Mockup: Startseite der Passwörter-App mit 6 klickbaren Kacheln -->
+            <div class="ipad-gen11-frame mb-4">
+              <div class="ipad-top-button"></div>
+              <div class="ipad-vol-buttons"><span></span><span></span></div>
+
+              <div class="ipados-app-screen px-3.5 py-2.5">
+                <div class="flex justify-between items-center text-[10px] text-slate-700 font-semibold mb-1.5">
+                  <span class="text-xs font-extrabold text-slate-900">Passwörter</span>
+                  <span class="w-5 h-5 rounded-full bg-fg-iosBlue text-white flex items-center justify-center text-xs font-bold">+</span>
+                </div>
+
+                <!-- 6 Original-Kacheln von iPadOS -->
+                <div class="grid grid-cols-3 gap-2 my-1">
+                  <button type="button" onclick="inspectVaultTile('alle')" id="tile-alle" class="tap-target text-left bg-white p-2 rounded-xl shadow-sm border-2 border-fg-iosBlue transition">
+                    <div class="flex items-center justify-between">
+                      <span class="w-6 h-6 rounded-full bg-blue-500 text-white text-[11px] flex items-center justify-center">🔑</span>
+                      <span class="font-bold text-xs text-slate-900">3</span>
+                    </div>
+                    <div class="text-[10px] font-bold text-slate-800 mt-1">Alle</div>
+                    <span class="tap-pulse-ring"></span>
+                  </button>
+
+                  <button type="button" onclick="inspectVaultTile('passkeys')" id="tile-passkeys" class="text-left bg-white p-2 rounded-xl shadow-sm border border-slate-200 hover:border-fg-petrol transition">
+                    <div class="flex items-center justify-between">
+                      <span class="w-6 h-6 rounded-full bg-teal-500 text-white text-[11px] flex items-center justify-center">👤</span>
+                      <span class="font-bold text-xs text-slate-900">0</span>
+                    </div>
+                    <div class="text-[10px] font-bold text-slate-800 mt-1">Passkeys</div>
+                  </button>
+
+                  <button type="button" onclick="inspectVaultTile('codes')" id="tile-codes" class="text-left bg-white p-2 rounded-xl shadow-sm border border-slate-200 hover:border-fg-petrol transition">
+                    <div class="flex items-center justify-between">
+                      <span class="w-6 h-6 rounded-full bg-slate-600 text-white text-[10px] font-mono flex items-center justify-center">123</span>
+                      <span class="font-bold text-xs text-slate-900">0</span>
+                    </div>
+                    <div class="text-[10px] font-bold text-slate-800 mt-1">Codes</div>
+                  </button>
+
+                  <button type="button" onclick="inspectVaultTile('wlan')" id="tile-wlan" class="text-left bg-white p-2 rounded-xl shadow-sm border border-slate-200 hover:border-fg-petrol transition">
+                    <div class="flex items-center justify-between">
+                      <span class="w-6 h-6 rounded-full bg-sky-500 text-white text-[11px] flex items-center justify-center">🛜</span>
+                      <span class="font-bold text-xs text-slate-900">2</span>
+                    </div>
+                    <div class="text-[10px] font-bold text-slate-800 mt-1">WLAN</div>
+                  </button>
+
+                  <button type="button" onclick="inspectVaultTile('sicherheit')" id="tile-sicherheit" class="text-left bg-white p-2 rounded-xl shadow-sm border border-slate-200 hover:border-fg-petrol transition">
+                    <div class="flex items-center justify-between">
+                      <span class="w-6 h-6 rounded-full bg-amber-500 text-white text-[11px] flex items-center justify-center">⚠️</span>
+                      <span class="font-bold text-xs text-slate-900">0</span>
+                    </div>
+                    <div class="text-[10px] font-bold text-slate-800 mt-1">Sicherheit</div>
+                  </button>
+
+                  <button type="button" onclick="inspectVaultTile('geloescht')" id="tile-geloescht" class="text-left bg-white p-2 rounded-xl shadow-sm border border-slate-200 hover:border-fg-petrol transition">
+                    <div class="flex items-center justify-between">
+                      <span class="w-6 h-6 rounded-full bg-rose-500 text-white text-[11px] flex items-center justify-center">🗑️</span>
+                      <span class="font-bold text-xs text-slate-900">0</span>
+                    </div>
+                    <div class="text-[10px] font-bold text-slate-800 mt-1">Gelöscht</div>
+                  </button>
+                </div>
+
+                <!-- Dynamische Erklärung innerhalb des iPad-Screens -->
+                <div id="vaultTileInfo" class="bg-fg-petrolLight border border-fg-petrol/25 rounded-xl p-2.5 mt-2 text-[10.5px] text-slate-800 leading-snug">
+                  <strong class="text-fg-petrol">🔑 Alle:</strong> Hier landen alle deine gespeicherten Zugangsdaten für Websites &amp; Apps (z. B. itslearning, OneDrive und WebUntis).
+                </div>
+
+                <div class="home-indicator-dark"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <p class="font-semibold text-slate-900 mb-1">Für dich sind vor allem „Alle“, „Sicherheit“ und „Gelöscht“ wichtig.</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Unter <strong>WLAN</strong> stehen übrigens schon WLAN-Netze, mit denen dein iPad verbunden war – das ist ganz normal! Klicke oben die bunten Kacheln an, um jede Schublade kennenzulernen.
+            </p>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             SCHRITT 4: Rettungs-Check in den Einstellungen
+             =============================================================== -->
+        <article class="step-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between" data-step="4" id="step-card-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="step-badge w-8 h-8 rounded-full bg-fg-petrol text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">Notfall-Check in den Einstellungen</h3>
+              </div>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-slate-600 hover:text-fg-petrol bg-slate-100 px-2.5 py-1.5 rounded-lg">
+                <input type="checkbox" class="step-checkbox w-4 h-4 accent-fg-success rounded cursor-pointer" onchange="toggleStep(4, this.checked)">
+                <span>Erledigt</span>
+              </label>
+            </div>
+
+            <!-- iPad Gen 11 Mockup: Einstellungen -> Allgemein -> Autom. ausfüllen & Passwörter -->
+            <div class="ipad-gen11-frame mb-4">
+              <div class="ipad-top-button"></div>
+              <div class="ipad-vol-buttons"><span></span><span></span></div>
+
+              <div class="ipados-app-screen grid grid-cols-12 text-[10px]">
+                <!-- Linke Seitenleiste Einstellungen -->
+                <div class="col-span-4 bg-slate-100 border-r border-slate-200 p-2 flex flex-col gap-1">
+                  <div class="font-bold text-slate-900 text-[10.5px] px-1 mb-1">Einstellungen</div>
+                  <div class="px-2 py-1 rounded-md text-slate-600">🛜 WLAN</div>
+                  <div class="px-2 py-1 rounded-md text-slate-600">ᛒ Bluetooth</div>
+                  <div class="px-2 py-1 rounded-md bg-fg-iosBlue text-white font-bold">⚙️ Allgemein</div>
+                  <div class="px-2 py-1 rounded-md text-slate-600">🔒 Touch ID &amp; Code</div>
+                </div>
+
+                <!-- Rechte Detailseite -->
+                <div class="col-span-8 bg-slate-50 p-2.5 flex flex-col justify-between">
+                  <div>
+                    <div class="text-[9px] text-fg-iosBlue font-semibold mb-1">&lsaquo; Allgemein</div>
+                    <div class="font-bold text-slate-900 text-[11px] mb-2">Autom. ausfüllen &amp; Passwörter</div>
+
+                    <div onclick="toggleStep(4, true)" class="tap-target bg-white rounded-xl border-2 border-fg-success p-2 space-y-2 shadow-sm">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-slate-800 leading-tight">Passwörter und Passkeys automatisch ausfüllen</span>
+                        <span class="ios-switch"></span>
+                      </div>
+                      <div class="border-t border-slate-100 pt-1.5">
+                        <div class="text-[8.5px] uppercase tracking-wider text-slate-400 font-bold mb-1">Ausfüllen von:</div>
+                        <div class="flex items-center justify-between">
+                          <span class="font-bold text-slate-800 flex items-center gap-1">🔑 Passwörter</span>
+                          <span class="ios-switch"></span>
+                        </div>
+                      </div>
+                      <span class="tap-pulse-ring success-ring"></span>
+                    </div>
+
+                    <div class="mt-2 text-[9px] text-emerald-700 font-semibold flex items-center gap-1">
+                      <span>✓</span>
+                      <span>Beide Schalter müssen grün sein!</span>
+                    </div>
+                  </div>
+                  <div class="home-indicator-dark"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <p class="font-semibold text-slate-900 mb-1">Falls du in Schritt 2 aus Versehen „Später“ gedrückt hast:</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Öffne <strong>Einstellungen</strong> &rarr; <strong>Allgemein</strong> &rarr; <strong>Automatisch ausfüllen &amp; Passwörter</strong> und schalte dort <strong>beide Schalter auf Grün</strong>. Fertig – dein Tresor ist bereit!
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TEIL II: SCHUL-PASSWÖRTER SPEICHERN & NUTZEN (SCHRITTE 5 BIS 7)
+         ===================================================================== -->
+    <section id="sektion-schulalltag" class="mb-12 scroll-mt-20">
+      <div class="flex items-center justify-between border-b-2 border-fg-petrol pb-3 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-fg-petrol text-white font-bold flex items-center justify-center text-sm">II</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Schul-Passwörter speichern &amp; nutzen</h2>
+            <p class="text-xs sm:text-sm text-slate-500">So klappt es im Alltag mit itslearning, OneDrive und WebUntis</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-block text-xs font-mono bg-fg-petrolLight text-fg-petrol px-3 py-1 rounded-full font-semibold">
+          Schritte 5 – 7
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- ===============================================================
+             SCHRITT 5: Einmal anmelden & speichern (itslearning / Microsoft 365)
+             =============================================================== -->
+        <article class="step-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between" data-step="5" id="step-card-5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="step-badge w-8 h-8 rounded-full bg-fg-petrol text-white font-bold text-sm flex items-center justify-center shrink-0">5</span>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">Einmal einloggen &amp; „Passwort sichern“</h3>
+              </div>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-slate-600 hover:text-fg-petrol bg-slate-100 px-2.5 py-1.5 rounded-lg">
+                <input type="checkbox" class="step-checkbox w-4 h-4 accent-fg-success rounded cursor-pointer" onchange="toggleStep(5, this.checked)">
+                <span>Erledigt</span>
+              </label>
+            </div>
+
+            <!-- iPad Gen 11 Mockup: itslearning / Microsoft 365 + Passwort sichern Banner -->
+            <div class="ipad-gen11-frame mb-4">
+              <div class="ipad-top-button"></div>
+              <div class="ipad-vol-buttons"><span></span><span></span></div>
+
+              <div class="ipados-app-screen bg-slate-100 p-3 relative">
+                <!-- Safari Adresszeile -->
+                <div class="bg-white rounded-lg px-2.5 py-1 text-[9.5px] text-slate-500 flex items-center justify-between border border-slate-200 mb-2">
+                  <span>🔒 frauenlob.itslearning.com</span>
+                  <span class="text-fg-petrol font-bold">Microsoft 365</span>
+                </div>
+
+                <!-- Login-Karte -->
+                <div class="bg-white rounded-xl p-3 border border-slate-200 shadow-sm max-w-[270px] mx-auto w-full opacity-90">
+                  <div class="text-[10px] font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                    <span class="inline-grid grid-cols-2 gap-0.5 w-3 h-3">
+                      <span class="bg-red-500"></span><span class="bg-emerald-500"></span>
+                      <span class="bg-blue-500"></span><span class="bg-amber-400"></span>
+                    </span>
+                    <span>Anmelden (Schul-Konto)</span>
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200 rounded px-2 py-1 font-mono text-[9.5px] text-slate-800 mb-1.5">
+                    linamust@frauenlob.de
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200 rounded px-2 py-1 font-mono text-[9.5px] text-slate-800">
+                    ••••••••••••
+                  </div>
+                </div>
+
+                <!-- System-Pop-up: Passwort sichern? -->
+                <div class="mt-2.5 bg-white rounded-xl shadow-lg border-2 border-fg-iosBlue p-2.5 max-w-[285px] mx-auto w-full">
+                  <div class="flex items-start gap-2">
+                    <span class="text-base">🔑</span>
+                    <div class="flex-1">
+                      <div class="font-bold text-[10.5px] text-slate-900">Möchtest du dieses Passwort sichern?</div>
+                      <div class="text-[9px] text-slate-500 mt-0.5">
+                        Für <code class="font-mono text-fg-petrol">linamust@frauenlob.de</code> auf microsoftonline.com
+                      </div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 mt-2 text-[10px] text-center">
+                    <div class="py-1.5 rounded-lg bg-slate-100 text-slate-500 font-semibold">Jetzt nicht</div>
+                    <div onclick="toggleStep(5, true)" class="tap-target py-1.5 rounded-lg bg-fg-iosBlue text-white font-bold shadow-sm">
+                      <span>Passwort sichern</span>
+                      <span class="tap-pulse-ring"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="home-indicator-dark"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <p class="font-semibold text-slate-900 mb-1">Einmal tippen, ab sofort gemerkt!</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Melde dich z. B. bei <strong>itslearning</strong> über <strong>„Login mit Microsoft 365“</strong> mit deiner persönlichen Schul-E-Mail von deinem Zettel an (4 Buchstaben Vorname + 4 Buchstaben Nachname + ggf. Zahl + <code class="font-mono text-xs bg-fg-petrolLight text-fg-petrol px-1 rounded">@frauenlob.de</code>). Tippe im Fenster oben auf <strong>„Passwort sichern“</strong> – damit ist dein Zugang gleichzeitig auch für <strong>OneDrive</strong> gespeichert!
+            </p>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             SCHRITT 6: Beim nächsten Mal wie von Zauberhand einloggen
+             =============================================================== -->
+        <article class="step-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between" data-step="6" id="step-card-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="step-badge w-8 h-8 rounded-full bg-fg-petrol text-white font-bold text-sm flex items-center justify-center shrink-0">6</span>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">Automatisch einloggen (AutoFill)</h3>
+              </div>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-slate-600 hover:text-fg-petrol bg-slate-100 px-2.5 py-1.5 rounded-lg">
+                <input type="checkbox" class="step-checkbox w-4 h-4 accent-fg-success rounded cursor-pointer" onchange="toggleStep(6, this.checked)">
+                <span>Erledigt</span>
+              </label>
+            </div>
+
+            <!-- iPad Gen 11 Mockup: Login-Feld + AutoFill-Leiste über der Tastatur -->
+            <div class="ipad-gen11-frame mb-4">
+              <div class="ipad-top-button touch-id-highlight" title="Touch ID zum Bestätigen"></div>
+              <div class="ipad-vol-buttons"><span></span><span></span></div>
+
+              <div class="ipados-app-screen bg-slate-100 pt-2.5 flex flex-col justify-between">
+                <div class="px-3">
+                  <div class="flex justify-between items-center text-[9px] text-slate-500 mb-2">
+                    <span>🔒 login.microsoftonline.com</span>
+                    <span class="bg-sky-100 text-fg-iosBlue font-bold px-1.5 py-0.5 rounded">↑ Finger auf Touch ID</span>
+                  </div>
+
+                  <div class="bg-white rounded-xl p-2.5 border border-slate-200 shadow-sm max-w-[260px] mx-auto">
+                    <div class="text-[10px] font-bold text-slate-800 mb-1">Anmelden</div>
+                    <div class="border-2 border-fg-iosBlue/60 rounded px-2 py-1 text-[9.5px] text-slate-400 flex items-center justify-between">
+                      <span>E-Mail-Adresse eingeben …</span>
+                      <span class="w-0.5 h-3 bg-fg-iosBlue animate-pulse"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vorschlagsleiste direkt über der iPad-Tastatur -->
+                <div class="mt-3">
+                  <div class="bg-slate-200/90 border-t border-slate-300 px-2.5 py-1.5 flex items-center justify-between gap-2">
+                    <div onclick="toggleStep(6, true)" class="tap-target flex-1 bg-white rounded-lg px-2.5 py-1.5 border-2 border-fg-iosBlue shadow-sm flex items-center justify-between">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-sm">🔑</span>
+                        <div class="truncate">
+                          <div class="font-bold text-[10px] text-slate-900 font-mono truncate">linamust@frauenlob.de</div>
+                          <div class="text-[8.5px] text-slate-500 truncate">Passwort für microsoftonline.com</div>
+                        </div>
+                      </div>
+                      <span class="text-[9px] font-bold text-fg-iosBlue shrink-0">Ausfüllen</span>
+                      <span class="tap-pulse-ring"></span>
+                    </div>
+                  </div>
+
+                  <!-- Mini-Bildschirmtastatur -->
+                  <div class="bg-slate-300 px-2 py-2 space-y-1 text-[9px] font-semibold text-slate-700 select-none">
+                    <div class="grid grid-cols-10 gap-1 text-center">
+                      <span class="bg-white rounded py-1 shadow-sm">Q</span><span class="bg-white rounded py-1 shadow-sm">W</span><span class="bg-white rounded py-1 shadow-sm">E</span><span class="bg-white rounded py-1 shadow-sm">R</span><span class="bg-white rounded py-1 shadow-sm">T</span><span class="bg-white rounded py-1 shadow-sm">Z</span><span class="bg-white rounded py-1 shadow-sm">U</span><span class="bg-white rounded py-1 shadow-sm">I</span><span class="bg-white rounded py-1 shadow-sm">O</span><span class="bg-white rounded py-1 shadow-sm">P</span>
+                    </div>
+                    <div class="grid grid-cols-9 gap-1 text-center px-2">
+                      <span class="bg-white rounded py-1 shadow-sm">A</span><span class="bg-white rounded py-1 shadow-sm">S</span><span class="bg-white rounded py-1 shadow-sm">D</span><span class="bg-white rounded py-1 shadow-sm">F</span><span class="bg-white rounded py-1 shadow-sm">G</span><span class="bg-white rounded py-1 shadow-sm">H</span><span class="bg-white rounded py-1 shadow-sm">J</span><span class="bg-white rounded py-1 shadow-sm">K</span><span class="bg-white rounded py-1 shadow-sm">L</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <p class="font-semibold text-slate-900 mb-1">Kein lästiges Abtippen oder Vertippen mehr!</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Tippe beim nächsten Login einfach in das Eingabefeld. Über der Tastatur erscheint dein <strong>gespeicherter Vorschlag mit dem Schlüssel-Symbol</strong>. Antippen, kurz deinen Finger auf <strong>Touch ID oben</strong> legen – schwupps, du bist angemeldet!
+            </p>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             SCHRITT 7 (VOLLBREITE): Passwort nachschauen & selbst eintragen (+)
+             =============================================================== -->
+        <article class="step-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 md:col-span-2" data-step="7" id="step-card-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="step-badge w-8 h-8 rounded-full bg-fg-petrol text-white font-bold text-sm flex items-center justify-center shrink-0">7</span>
+              <div>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">Passwort nachschauen &amp; WebUntis manuell mit „+“ eintragen</h3>
+                <p class="text-xs text-slate-500">Schalte im iPad-Mockup zwischen <strong>„Nachschauen“</strong> und <strong>„Neu mit + (WebUntis)“</strong> um!</p>
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-slate-600 hover:text-fg-petrol bg-slate-100 px-2.5 py-1.5 rounded-lg">
+              <input type="checkbox" class="step-checkbox w-4 h-4 accent-fg-success rounded cursor-pointer" onchange="toggleStep(7, this.checked)">
+              <span>Erledigt</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Links: Großes interaktives iPad-Mockup -->
+            <div class="lg:col-span-7">
+              <div class="ipad-gen11-frame">
+                <div class="ipad-top-button"></div>
+                <div class="ipad-vol-buttons"><span></span><span></span></div>
+
+                <div class="ipados-app-screen p-3 sm:p-4">
+                  <!-- Umschalter im Mockup -->
+                  <div class="grid grid-cols-2 bg-slate-200 p-1 rounded-xl text-[11px] font-semibold mb-3">
+                    <button type="button" onclick="switchStep7Tab('lookup')" id="step7TabLookup" class="py-1.5 rounded-lg bg-white shadow-sm text-slate-900 font-bold transition">
+                      👀 Passwort nachschauen
+                    </button>
+                    <button type="button" onclick="switchStep7Tab('add')" id="step7TabAdd" class="py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                      ➕ Neu anlegen (WebUntis)
+                    </button>
+                  </div>
+
+                  <!-- TAB A: Nachschauen (itslearning & OneDrive) -->
+                  <div id="step7ContentLookup" class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-orange-500 text-white font-extrabold text-xs flex items-center justify-center">its</span>
+                        <div>
+                          <div class="font-bold text-xs text-slate-900">microsoftonline.com</div>
+                          <div class="text-[10px] text-slate-500">itslearning &amp; OneDrive (Schul-Konto)</div>
+                        </div>
+                      </div>
+                      <span class="text-[10px] font-semibold text-fg-iosBlue bg-sky-50 px-2 py-1 rounded-md">Bearbeiten</span>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 text-xs">
+                      <div class="px-3 py-2 flex items-center justify-between gap-2">
+                        <span class="text-slate-500 text-[11px]">Benutzername</span>
+                        <span class="font-mono font-semibold text-slate-900 text-[11px]">linamust@frauenlob.de</span>
+                      </div>
+                      <div onclick="revealDemoPassword()" class="tap-target px-3 py-2.5 flex items-center justify-between gap-2 bg-sky-50/70 rounded-b-xl">
+                        <div>
+                          <div class="text-slate-500 text-[11px]">Passwort <span class="text-[9.5px] text-fg-iosBlue font-semibold">(Antippen zum Anzeigen!)</span></div>
+                          <div id="demoPasswordDisplay" class="font-mono font-bold text-slate-900 text-xs mt-0.5 tracking-wider">••••••••••••</div>
+                        </div>
+                        <span id="demoPasswordBtnLabel" class="text-[10px] font-bold bg-fg-iosBlue text-white px-2.5 py-1 rounded-full">Anzeigen</span>
+                        <span class="tap-pulse-ring"></span>
+                      </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-slate-200 px-3 py-2 text-[11px]">
+                      <div class="text-slate-400 text-[10px] font-semibold">Notizen</div>
+                      <div class="text-slate-700 mt-0.5">Gilt für itslearning UND OneDrive!</div>
+                    </div>
+                  </div>
+
+                  <!-- TAB B: Neu anlegen mit + (WebUntis) -->
+                  <div id="step7ContentAdd" class="hidden space-y-2.5">
+                    <div class="flex items-center justify-between text-xs pb-1 border-b border-slate-200">
+                      <span class="text-fg-iosBlue">Abbrechen</span>
+                      <span class="font-bold text-slate-900">Neues Passwort</span>
+                      <button type="button" onclick="toggleStep(7, true)" class="tap-target bg-fg-iosBlue text-white font-bold text-[10.5px] px-2.5 py-1 rounded-lg">
+                        <span>Sichern</span>
+                        <span class="tap-pulse-ring"></span>
+                      </button>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 text-[11px]">
+                      <div class="px-3 py-2 flex items-center justify-between">
+                        <span class="text-slate-500">Titel</span>
+                        <span class="font-bold text-slate-900">WebUntis (Stundenplan)</span>
+                      </div>
+                      <div class="px-3 py-2 flex items-center justify-between">
+                        <span class="text-slate-500">Website</span>
+                        <span class="font-mono text-fg-petrol">webuntis.com</span>
+                      </div>
+                      <div class="px-3 py-2 flex items-center justify-between">
+                        <span class="text-slate-500">Benutzername</span>
+                        <span class="font-mono text-slate-900">linamust@frauenlob.de</span>
+                      </div>
+                      <div class="px-3 py-2 flex items-center justify-between">
+                        <span class="text-slate-500">Passwort</span>
+                        <span class="font-mono text-slate-900">••••••••••••</span>
+                      </div>
+                      <div class="px-3 py-2">
+                        <div class="text-slate-400 text-[10px]">Notizen (super praktisch!)</div>
+                        <div class="text-slate-700 mt-0.5">Schule in der App: Frauenlob-Gymnasium Mainz</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="home-indicator-dark mt-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rechts: Klare Erklärungen -->
+            <div class="lg:col-span-5 space-y-3.5">
+              <div class="p-4 rounded-xl bg-fg-petrolSoft border border-fg-petrol/25">
+                <h4 class="font-bold text-fg-petrol text-sm sm:text-base mb-1">
+                  👀 1. Passwort später nachschauen
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Du sitzt mal im Computerraum der Schule und brauchst dein Passwort? Öffne die Passwörter-App, tippe auf <strong>„Alle“</strong>, wähle den Eintrag aus und <strong>tippe kurz auf die Punkte</strong> <code class="font-mono bg-white px-1 rounded border">••••••••</code> – schon wird es sichtbar!
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                <h4 class="font-bold text-amber-900 text-sm sm:text-base mb-1">
+                  ➕ 2. Eigene Apps selbst eintragen (z. B. WebUntis)
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-2.5">
+                  Manche Apps fragen beim Einloggen nicht automatisch nach dem Speichern. Tippe dann in der Passwörter-App einfach auf das <strong>Plus-Symbol (+)</strong>, trage App-Name, Benutzername und Passwort ein und nutze das <strong>Notizen-Feld</strong> für wichtige Zusatzinfos (z. B. den Schulnamen für WebUntis).
+                </p>
+                <button type="button" onclick="switchStep7Tab('add')" class="text-xs font-bold bg-fg-petrol text-white px-3 py-1.5 rounded-lg hover:bg-fg-petrolDark transition">
+                  Beispiel „WebUntis mit + anlegen“ ansehen &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TEIL III: SICHER WIE EIN PROFI (SCHRITTE 8 BIS 10)
+         ===================================================================== -->
+    <section id="sektion-sicherheit" class="mb-12 scroll-mt-20">
+      <div class="flex items-center justify-between border-b-2 border-fg-petrol pb-3 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-fg-petrol text-white font-bold flex items-center justify-center text-sm">III</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Sicher wie ein Profi</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Starke Passwörter erfinden, Rettungsfunktionen kennen und die 3 goldenen Regeln</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-block text-xs font-mono bg-fg-petrolLight text-fg-petrol px-3 py-1 rounded-full font-semibold">
+          Schritte 8 – 10
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- ===============================================================
+             SCHRITT 8: Was macht ein Passwort richtig stark?
+             =============================================================== -->
+        <article class="step-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between" data-step="8" id="step-card-8">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="step-badge w-8 h-8 rounded-full bg-fg-petrol text-white font-bold text-sm flex items-center justify-center shrink-0">8</span>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">Wie entsteht ein starkes Passwort?</h3>
+              </div>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-slate-600 hover:text-fg-petrol bg-slate-100 px-2.5 py-1.5 rounded-lg">
+                <input type="checkbox" class="step-checkbox w-4 h-4 accent-fg-success rounded cursor-pointer" onchange="toggleStep(8, this.checked)">
+                <span>Erledigt</span>
+              </label>
+            </div>
+
+            <!-- iPad Gen 11 Mockup: Starkes Passwort vorschlagen + 4-Wörter-Trick -->
+            <div class="ipad-gen11-frame mb-4">
+              <div class="ipad-top-button"></div>
+              <div class="ipad-vol-buttons"><span></span><span></span></div>
+
+              <div class="ipados-app-screen p-3 space-y-2.5">
+                <!-- Weg A: iPad-Vorschlag -->
+                <div onclick="toggleStep(8, true)" class="tap-target bg-white rounded-xl p-2.5 border-2 border-fg-iosBlue shadow-sm">
+                  <div class="text-[9.5px] font-bold text-fg-iosBlue uppercase tracking-wider mb-1">Weg A • Am einfachsten &amp; sichersten</div>
+                  <div class="bg-amber-100/80 border border-amber-300 rounded-lg px-2.5 py-1.5 font-mono text-[10.5px] font-bold text-slate-900 text-center">
+                    xK7-mP9-qR2-vN4!
+                  </div>
+                  <div class="mt-2 bg-fg-iosBlue text-white text-center font-bold text-[10px] py-1.5 rounded-lg">
+                    Starkes Passwort verwenden
+                  </div>
+                  <span class="tap-pulse-ring"></span>
+                </div>
+
+                <!-- Weg B: 4-Wörter-Trick -->
+                <div class="bg-white rounded-xl p-2.5 border border-slate-200">
+                  <div class="text-[9.5px] font-bold text-fg-petrol uppercase tracking-wider mb-1">Weg B • Zum Selber-Merken (4-Wörter-Trick)</div>
+                  <div class="font-mono text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1 text-center">
+                    Wolke-Tiger-Pizza-Rakete7!
+                  </div>
+                  <div class="flex items-center justify-between text-[9px] text-slate-500 mt-1.5">
+                    <span class="text-fg-warn font-semibold">✗ Schlecht: 123456, Bello2015</span>
+                    <span class="text-fg-success font-bold">✓ Mind. 12 Zeichen</span>
+                  </div>
+                </div>
+
+                <div class="home-indicator-dark"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <p class="font-semibold text-slate-900 mb-1">Nimm niemals deinen Namen, dein Geburtsjahr oder „123456“!</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Wenn du ein neues Passwort vergeben darfst, schlägt dir dein iPad automatisch ein <strong>starkes Passwort</strong> vor – du musst es dir nicht merken, weil es im Tresor landet! Musst du dir eines selbst merken, verbinde <strong>4 lustige Wörter + Zahl + Zeichen</strong> (mind. 12 Zeichen).
+            </p>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             SCHRITT 9: Sicherheits-Ampel, Papierkorb & Verlauf
+             =============================================================== -->
+        <article class="step-card bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between" data-step="9" id="step-card-9">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="step-badge w-8 h-8 rounded-full bg-fg-petrol text-white font-bold text-sm flex items-center justify-center shrink-0">9</span>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">Sicherheits-Ampel &amp; Rettungsanker</h3>
+              </div>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-slate-600 hover:text-fg-petrol bg-slate-100 px-2.5 py-1.5 rounded-lg">
+                <input type="checkbox" class="step-checkbox w-4 h-4 accent-fg-success rounded cursor-pointer" onchange="toggleStep(9, this.checked)">
+                <span>Erledigt</span>
+              </label>
+            </div>
+
+            <!-- iPad Gen 11 Mockup: Sicherheitsempfehlungen + Gelöscht + Verlauf -->
+            <div class="ipad-gen11-frame mb-4">
+              <div class="ipad-top-button"></div>
+              <div class="ipad-vol-buttons"><span></span><span></span></div>
+
+              <div class="ipados-app-screen p-3 space-y-2">
+                <div class="font-bold text-xs text-slate-900 flex items-center justify-between">
+                  <span>⚠️ Sicherheitsempfehlungen</span>
+                  <span class="text-[9.5px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold">Prüfen</span>
+                </div>
+
+                <!-- Beispiel-Warnung -->
+                <div onclick="toggleStep(9, true)" class="tap-target bg-white rounded-xl p-2.5 border-2 border-amber-400 shadow-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="font-bold text-[10.5px] text-slate-900">beispiel-lernapp.de</div>
+                      <div class="text-[9.5px] text-fg-warn font-semibold mt-0.5">
+                        ⚠️ Leicht zu erraten / doppelt verwendet
+                      </div>
+                    </div>
+                    <span class="text-[9.5px] font-bold bg-amber-500 text-white px-2 py-1 rounded-lg shrink-0">Ändern</span>
+                  </div>
+                  <span class="tap-pulse-ring warn-ring"></span>
+                </div>
+
+                <!-- Zwei Rettungsanker -->
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <div class="bg-white rounded-xl p-2 border border-slate-200">
+                    <div class="font-bold text-[10px] text-rose-600">🗑️ Gelöscht</div>
+                    <p class="text-[9px] text-slate-600 leading-snug mt-0.5">
+                      Aus Versehen gelöscht? Liegt noch <strong>30 Tage</strong> im Papierkorb!
+                    </p>
+                  </div>
+                  <div class="bg-white rounded-xl p-2 border border-slate-200">
+                    <div class="font-bold text-[10px] text-fg-petrol">🕒 Verlauf</div>
+                    <p class="text-[9px] text-slate-600 leading-snug mt-0.5">
+                      Vertan beim Ändern? Tippe auf <strong>„Verlauf anzeigen“</strong> für alte Versionen.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="home-indicator-dark"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-sm text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+            <p class="font-semibold text-slate-900 mb-1">Dein Tresor passt auf dich auf – und verzeiht kleine Missgeschicke!</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Unter <strong>„Sicherheit“</strong> warnt dich dein iPad, wenn ein Passwort zu schwach ist oder zweimal verwendet wurde. Und falls du mal etwas löschst oder änderst, helfen dir <strong>„Gelöscht“</strong> (30 Tage) und <strong>„Verlauf anzeigen“</strong>.
+            </p>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             SCHRITT 10 (VOLLBREITE): Die 3 goldenen Regeln & Eltern-Sicherheitsnetz
+             =============================================================== -->
+        <article class="step-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-fg-warn/80 md:col-span-2" data-step="10" id="step-card-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="step-badge w-8 h-8 rounded-full bg-fg-warn text-white font-bold text-sm flex items-center justify-center shrink-0">10</span>
+              <div>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900">Die 3 goldenen Tresor-Regeln &amp; das Sicherheitsnetz</h3>
+                <span class="text-[11px] font-bold text-fg-warn uppercase tracking-wider">🛡️ Bitte einmal genau durchlesen &amp; abhaken!</span>
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-xs font-semibold text-slate-600 hover:text-fg-petrol bg-slate-100 px-2.5 py-1.5 rounded-lg">
+              <input type="checkbox" class="step-checkbox w-4 h-4 accent-fg-success rounded cursor-pointer" onchange="toggleStep(10, this.checked)">
+              <span>Gelesen &amp; verstanden</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <!-- Regel 1 -->
+            <div class="p-4 rounded-xl bg-fg-warnBg border border-fg-warn/30">
+              <div class="text-2xl mb-1.5">🤐</div>
+              <h4 class="font-bold text-fg-warn text-sm mb-1">1. Niemals mit Mitschülern teilen!</h4>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Deine Passwörter sind wie deine Zahnbürste: <strong>Man teilt sie nicht!</strong> Verrate dein Passwort keinem Mitschüler und schicke es auch <strong>nicht per AirDrop</strong> weiter – auch nicht an beste Freunde. <em>(Deine Eltern dürfen dir natürlich helfen.)</em>
+              </p>
+            </div>
+
+            <!-- Regel 2 -->
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-300/70">
+              <div class="text-2xl mb-1.5">🚫📄</div>
+              <h4 class="font-bold text-amber-900 text-sm mb-1">2. Kein Zettel in der iPad-Hülle!</h4>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Klebe <strong>niemals</strong> einen Zettel mit Passwörtern oder deinem iPad-Code in deine iPad-Hülle oder ins Mäppchen. Wenn dein iPad mal liegen bleibt, hätte sonst sofort jeder Zugriff auf alle deine Konten.
+              </p>
+            </div>
+
+            <!-- Regel 3 -->
+            <div class="p-4 rounded-xl bg-fg-petrolSoft border border-fg-petrol/30">
+              <div class="text-2xl mb-1.5">🏠🔐</div>
+              <h4 class="font-bold text-fg-petrol text-sm mb-1">3. Wichtig bei Schul-iPads (Backup!)</h4>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Wenn du auf deinem Schul-iPad <strong>keinen privaten Apple Account</strong> mit iCloud-Schlüsselbund angemeldet hast, liegen deine Passwörter <strong>nur auf diesem einen iPad</strong>! Geht es kaputt, sind sie weg. Bewahre deinen Schul-Zugangsdaten-Zettel deshalb <strong>sicher zu Hause bei deinen Eltern</strong> auf!
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="text-xs sm:text-sm text-slate-700">
+              <strong>Alles klar?</strong> Klicke rechts auf den Button, um die 3 goldenen Regeln zu bestätigen – direkt danach wird dein <strong>Tresor abgeschlossen</strong>! Unten warten außerdem noch der <strong>Passwort-Tester</strong> und das <strong>Mini-Quiz</strong> auf dich.
+            </p>
+            <button type="button" onclick="toggleStep(10, true)" class="tap-target shrink-0 bg-fg-petrol hover:bg-fg-petrolDark text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition">
+              <span>🔒 Regeln verstanden &amp; Tresor abschließen!</span>
+              <span class="tap-pulse-ring"></span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ABSCHLUSS DIREKT NACH SCHRITT 10: TRESOR ABSCHLIESSEN
+         ===================================================================== -->
+    <section id="sektion-tresor-abschluss" class="bg-gradient-to-br from-fg-petrol to-fg-petrolDark text-white rounded-2xl p-6 sm:p-8 text-center shadow-lg mb-12 transition-all">
+      <div id="safeFinishBadge" class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-mono mb-3">
+        <span>🔒</span>
+        <span id="safeFinishBadgeText">Erst nach Schritt 10 freigeschaltet</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-bold mb-2">
+        Tresor abschließen!
+      </h2>
+      <p id="safeFinishDesc" class="text-white/85 text-sm sm:text-base max-w-xl mx-auto mb-5">
+        Arbeite zuerst alle 10 Schritte der Reihe nach ab. Sobald Schritt 10 erledigt ist, schließt sich dein digitaler Passwort-Tresor!
+      </p>
+      <button type="button" id="safeFinishBtn" onclick="handleFinishSafeClick()" class="bg-white/25 text-white/90 border border-white/30 font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-md transition inline-flex items-center gap-2 cursor-not-allowed">
+        <span id="safeFinishBtnText">🔒 Noch 10 Schritte bis zum Abschließen</span>
+      </button>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERAKTIVE ÜBUNGS-ARENA: PASSWORT-TESTER & MINI-QUIZ
+         ===================================================================== -->
+    <section id="sektion-uebung" class="space-y-8 mb-12 scroll-mt-20">
+
+      <!-- MODUL A: INTERAKTIVER PASSWORT-STÄRKE-TESTER -->
+      <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider font-semibold text-fg-petrol bg-fg-petrolLight px-2.5 py-0.5 rounded-md">
+              Mitmach-Übung 1 • 🔓 Jederzeit frei nutzbar • 100 % offline
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+              🧪 Passwort-Stärke-Tester: Wie sicher ist deine Idee?
+            </h2>
+          </div>
+          <button type="button" onclick="generateFourWordIdea()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-fg-petrol hover:bg-fg-petrolDark text-white font-bold text-xs sm:text-sm shadow-sm transition shrink-0">
+            <span>🎲 4-Wörter-Idee würfeln</span>
+          </button>
+        </div>
+
+        <!-- Wichtig: Roter Datenschutz-Hinweis -->
+        <div class="mb-4 p-3.5 rounded-xl bg-fg-warnBg border-l-4 border-fg-warn text-xs sm:text-sm text-slate-800 flex items-start gap-2.5">
+          <span class="text-base leading-none mt-0.5">🛑</span>
+          <div>
+            <strong class="text-fg-warn">Wichtig: Tippe hier NICHT dein echtes Passwort ein!</strong>
+            Probiere einfach lustige Fantasie-Passwörter aus (oder klicke auf <em>„4-Wörter-Idee würfeln“</em>), um zu testen, wie der Computer ein Passwort bewertet. Deine Eingabe bleibt nur auf deinem Bildschirm und wird nirgendwo gespeichert.
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Eingabefeld & Ampel -->
+          <div class="lg:col-span-7 space-y-3">
+            <label for="pwTesterInput" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+              Fantasie-Passwort ausprobieren:
+            </label>
+            <div class="relative">
+              <input
+                type="text"
+                id="pwTesterInput"
+                oninput="evaluatePassword()"
+                placeholder="z. B. Kaktus-Rakete-Pizza-Delfin9!"
+                autocomplete="off"
+                spellcheck="false"
+                class="w-full font-mono text-sm sm:text-base px-4 py-3 pr-24 rounded-xl border-2 border-slate-300 focus:border-fg-petrol focus:outline-none bg-slate-50 focus:bg-white transition"
+              />
+              <button
+                type="button"
+                onclick="clearPasswordTester()"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 transition"
+              >
+                Leeren
+              </button>
+            </div>
+
+            <!-- Stärke-Balken -->
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                <span class="text-slate-600">Bewertung:</span>
+                <span id="pwStrengthLabel" class="text-slate-500">Tippe ein Fantasie-Passwort ein …</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                <div id="pwStrengthBar" class="h-full bg-slate-300 transition-all duration-300 rounded-full" style="width: 0%"></div>
+              </div>
+              <p id="pwFeedbackHint" class="text-xs text-slate-600 mt-2 leading-relaxed">
+                Tipp: Probiere erst mal ein ganz kurzes Wort wie <code class="font-mono bg-slate-100 px-1 rounded">123456</code> und danach eine 4-Wörter-Kombination!
+              </p>
+            </div>
+          </div>
+
+          <!-- 5 Live-Checks -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-xs sm:text-sm">
+            <div class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-1">5 Profi-Checks:</div>
+            <div id="check-len" class="flex items-center gap-2 text-slate-500"><span class="font-mono font-bold">○</span><span>Mindestens 12 Zeichen lang</span></div>
+            <div id="check-case" class="flex items-center gap-2 text-slate-500"><span class="font-mono font-bold">○</span><span>Groß- UND Kleinbuchstaben</span></div>
+            <div id="check-num" class="flex items-center gap-2 text-slate-500"><span class="font-mono font-bold">○</span><span>Mindestens eine Zahl (0–9)</span></div>
+            <div id="check-sym" class="flex items-center gap-2 text-slate-500"><span class="font-mono font-bold">○</span><span>Ein Sonderzeichen (z. B. <code class="font-mono">- ! ? #</code>)</span></div>
+            <div id="check-trap" class="flex items-center gap-2 text-slate-500"><span class="font-mono font-bold">○</span><span>Keine typische Falle (<code class="font-mono">1234</code>, <code class="font-mono">passwort</code>, <code class="font-mono">qwertz</code>)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODUL B: MINI-QUIZ „PASSWORT-FÜHRERSCHEIN“ -->
+      <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider font-semibold text-fg-petrol bg-fg-petrolLight px-2.5 py-0.5 rounded-md">
+              Mitmach-Übung 2 • 🔓 Jederzeit frei nutzbar • 4 kurze Fragen
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+              🏆 Mini-Quiz: Bist du bereit für den Passwort-Führerschein?
+            </h2>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span id="quizScoreBadge" class="font-mono text-xs font-bold bg-fg-petrolLight text-fg-petrol px-3 py-1.5 rounded-full border border-fg-petrol/20">
+              0 / 4 richtig
+            </span>
+            <button type="button" onclick="resetQuiz()" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 transition">
+              Neu starten
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="quizContainer">
+          <!-- Wird per JavaScript gerendert -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =====================================================================
+         5. AKKORDEON: FÜR ELTERN & FORTGESCHRITTENE (EINGEKLAPPT)
+         ===================================================================== -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 mb-10 overflow-hidden">
+      <button type="button" onclick="toggleParentsAccordion()" class="w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-fg-petrolLight text-fg-petrol flex items-center justify-center text-lg shrink-0">
+            👨‍👩‍👧
+          </span>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">
+              Für Eltern &amp; Fortgeschrittene: iCloud-Schlüsselbund, Passkeys &amp; Bestätigungscodes
+            </h3>
+            <p class="text-xs text-slate-500">
+              🔓 Jederzeit aufklappbar • Optionales Zusatzwissen (für den Start in Klasse 5 nicht zwingend erforderlich)
+            </p>
+          </div>
+        </div>
+        <svg id="parentsAccordionArrow" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+
+      <div id="parentsAccordionBody" class="hidden px-5 sm:px-6 pb-6 pt-3 border-t border-slate-100">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-1">
+          <!-- iCloud-Schlüsselbund -->
+          <div class="p-4 rounded-xl bg-fg-petrolSoft border border-fg-petrol/20">
+            <h4 class="font-bold text-fg-petrol text-sm mb-1.5">☁️ iCloud-Schlüsselbund (Datensicherung)</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Wenn Ihr Kind auf dem Schul-iPad mit einem eigenen (privaten) <strong>Kinder-Apple-Account</strong> angemeldet ist, können Passwörter Ende-zu-Ende-verschlüsselt in iCloud gesichert werden:
+            </p>
+            <p class="text-[11px] font-mono bg-white border border-fg-petrol/20 rounded-lg p-2 mt-2 text-slate-800">
+              Einstellungen &rarr; [Name] &rarr; iCloud &rarr; Passwörter &amp; Schlüsselbund &rarr; Aktivieren
+            </p>
+            <p class="text-[11px] text-slate-600 mt-2">
+              <em>Ohne angemeldeten Apple Account bleiben Passwörter rein lokal auf dem iPad – daher den Schul-Zugangsdaten-Zettel bitte immer sicher zu Hause aufbewahren.</em>
+            </p>
+          </div>
+
+          <!-- Passkeys & 2FA -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 text-sm mb-1.5">🛡️ Passkeys &amp; Bestätigungscodes (2FA)</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <strong>Passkeys</strong> ersetzen klassische Passwörter durch einen kryptografischen Schlüssel direkt auf dem Gerät (Anmeldung per Touch ID, besonders sicher gegen Phishing).
+            </p>
+            <p class="text-xs text-slate-700 leading-relaxed mt-2">
+              <strong>Bestätigungscodes (2FA):</strong> Die Passwörter-App kann Einmalcodes für die Zwei-Faktor-Authentifizierung direkt erzeugen und automatisch ausfüllen – eine zusätzliche Authenticator-App ist oft gar nicht mehr nötig.
+            </p>
+          </div>
+
+          <!-- WLAN & Schul-Apps -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 text-sm mb-1.5">🛜 WLAN-Passwörter &amp; Schul-Zugänge</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Unter der Kachel <strong>„WLAN“</strong> finden Sie das Passwort Ihres Heim-WLANs wieder (Antippen auf die Punkte macht es sichtbar).
+            </p>
+            <p class="text-xs text-slate-700 leading-relaxed mt-2">
+              Für den Schulalltag im 5. Jahrgang sind besonders <strong>itslearning</strong>, <strong>OneDrive</strong> (beide über das persönliche Microsoft-365-Konto <code class="font-mono text-[11px]">@frauenlob.de</code>) und <strong>WebUntis</strong> wichtig.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       7. FOOTER MIT APPLE-SUPPORT-LINKS
+       ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 py-8 px-4 text-xs text-slate-600">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <div class="font-bold text-slate-900 text-sm">Frauenlob-Gymnasium Mainz</div>
+          <p class="text-slate-500 mt-0.5">Interaktive Schüleranleitung zur Apple Passwörter-App (iPadOS • Orientierungsstufe / Klasse 5)</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://support.apple.com/de-de/120758" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-fg-petrolLight hover:text-fg-petrol font-semibold transition">
+            Apple Support: Passwörter-App &nearr;
+          </a>
+          <a href="https://support.apple.com/de-de/guide/ipad/ipadd11f1468/ipados" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-fg-petrolLight hover:text-fg-petrol font-semibold transition">
+            iPad-Handbuch: Automatisch ausfüllen &nearr;
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Freundlicher Hinweis-Toast bei gesperrtem Schritt -->
+  <div id="lockToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs sm:text-sm max-w-[92vw] no-print">
+    <span class="text-base">🔒</span>
+    <span id="lockToastMsg" class="font-semibold">Mache zuerst den vorigen Schritt!</span>
+    <button type="button" id="lockToastJumpBtn" onclick="scrollToNextStep()" class="bg-fg-petrol hover:bg-fg-petrolDark text-white font-bold text-xs px-3 py-1.5 rounded-xl transition shrink-0">
+      Zum aktuellen Schritt
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       8. ENDANIMATION OVERLAY: SAFE WIRD GESCHLOSSEN + SLOGAN „safe.“
+       ===================================================================== -->
+  <div id="happyScreenModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+    <div class="relative z-10 bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 text-center shadow-2xl border-2 border-fg-petrol animate-[fadeIn_0.28s_ease-out]">
+
+      <!-- Animierte 3D-Safe-Bühne -->
+      <div class="safe-stage" aria-label="Animation: Ein Safe wird sicher verschlossen">
+        <div id="safeGlow" class="safe-glow"></div>
+
+        <div id="safeBody" class="safe-body">
+          <!-- Scharniere -->
+          <span class="safe-hinge top"></span>
+          <span class="safe-hinge bottom"></span>
+
+          <!-- Safe-Innenraum (kurz sichtbar, bevor die Tür zuschwingt) -->
+          <div class="safe-interior">
+            <!-- Die 3 bunten Schlüssel der Passwörter-App -->
+            <svg class="w-16 h-16 drop-shadow-md" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="11" r="4" stroke="#F59E0B" stroke-width="2.5"/>
+              <path d="M10 15V28M10 23H13.5M10 26.5H12.5" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="18" cy="10" r="4" stroke="#38BDF8" stroke-width="2.5"/>
+              <path d="M18 14V28M18 22H21.5M18 25.5H20.5" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="26" cy="11" r="4" stroke="#34D399" stroke-width="2.5"/>
+              <path d="M26 15V28M26 23H29.5M26 26.5H28.5" stroke="#34D399" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <div class="flex items-center gap-1.5 text-[9px] font-bold">
+              <span class="bg-orange-500 text-white px-1.5 py-0.5 rounded">its</span>
+              <span class="bg-sky-500 text-white px-1.5 py-0.5 rounded">☁️</span>
+              <span class="bg-amber-500 text-white px-1.5 py-0.5 rounded">WU</span>
+            </div>
+          </div>
+
+          <!-- 3D-Tresortür -->
+          <div id="safeDoor" class="safe-door">
+            <span class="safe-led" id="safeLed"></span>
+            <span class="safe-bolt b1"></span>
+            <span class="safe-bolt b2"></span>
+            <span class="safe-bolt b3"></span>
+            <span class="safe-shine"></span>
+
+            <!-- Kleines Tastenfeld oben links auf der Tür -->
+            <div class="absolute top-3 left-3.5 grid grid-cols-3 gap-0.5 p-1 rounded bg-slate-800/70 border border-slate-500/50">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+            </div>
+
+            <!-- Dreh-Handrad (SVG) -->
+            <div id="safeWheel" class="safe-wheel">
+              <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Äußerer Metallring -->
+                <circle cx="50" cy="50" r="40" stroke="#E2E8F0" stroke-width="7"/>
+                <circle cx="50" cy="50" r="40" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/>
+                <!-- 4 Speichen mit Griffen -->
+                <line x1="50" y1="10" x2="50" y2="90" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+                <line x1="10" y1="50" x2="90" y2="50" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="50" cy="10" r="5" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+                <circle cx="50" cy="90" r="5" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+                <circle cx="10" cy="50" r="5" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+                <circle cx="90" cy="50" r="5" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+                <!-- Nabe in der Mitte -->
+                <circle cx="50" cy="50" r="15" fill="#006D84" stroke="#E2E8F0" stroke-width="3.5"/>
+                <circle cx="50" cy="50" r="5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status-Pill & Slogan "safe." -->
+      <div id="safeStatusPill" class="safe-status-pill inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest bg-fg-successBg text-fg-success px-3 py-1 rounded-full font-bold border border-fg-success/30">
+        <span>🔒</span>
+        <span>Tresor verriegelt • Frauenlob-Gymnasium</span>
+      </div>
+
+      <h2 id="safeSlogan" class="safe-slogan text-5xl sm:text-6xl font-extrabold tracking-tight text-slate-900 mt-2 mb-1">
+        safe<span class="text-fg-petrol">.</span>
+      </h2>
+
+      <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+        Dein digitaler <strong>Passwort-Tresor</strong> ist abgeschlossen und startklar für <strong>itslearning</strong>, <strong>WebUntis</strong> und <strong>OneDrive</strong>.
+      </p>
+
+      <!-- 3 Goldene Tresor-Regeln -->
+      <div class="text-left bg-slate-50 rounded-2xl p-4 my-5 border border-slate-200 space-y-2.5 text-xs sm:text-sm">
+        <div class="font-bold text-fg-petrol text-xs uppercase tracking-wider mb-1">
+          Merke dir die 3 goldenen Tresor-Regeln:
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="text-base">🤐</span>
+          <span class="text-slate-700"><strong>Geheim halten:</strong> Teile Passwörter niemals mit Mitschülern (auch nicht per AirDrop).</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="text-base">🚫</span>
+          <span class="text-slate-700"><strong>Kein Zettel am iPad:</strong> Lege niemals Passwort-Zettel in die iPad-Hülle.</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="text-base">🏠</span>
+          <span class="text-slate-700"><strong>Sicher zu Hause:</strong> Bewahre deinen Schul-Zugangsdaten-Zettel sicher bei deinen Eltern auf.</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+        <button type="button" onclick="playSafeCloseAnimation()" class="px-5 py-2.5 rounded-xl bg-fg-petrolLight text-fg-petrol hover:bg-fg-petrol hover:text-white font-bold text-xs sm:text-sm transition">
+          🔁 Safe nochmal schließen
+        </button>
+        <button type="button" onclick="closeHappyScreen()" class="px-6 py-2.5 rounded-xl bg-fg-petrol hover:bg-fg-petrolDark text-white font-bold text-xs sm:text-sm shadow-sm transition">
+          Zurück zur Anleitung
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: FORTSCHRITT, MOCKUP-INTERAKTION, TESTER, QUIZ & SAFE-ANIMATION
+       ===================================================================== -->
+  <script>
+    const TOTAL_STEPS = 10;
+    const completedSteps = new Set();
+
+    // ---------------------------------------------------------------------
+    // 1. FORTSCHRITTS-TRACKER & SCHRITT-FÜR-SCHRITT-FREISCHALTUNG (1–10)
+    // ---------------------------------------------------------------------
+    let lockToastTimer = null;
+
+    function isStepUnlocked(stepNumber) {
+      if (stepNumber <= 1) return true;
+      for (let i = 1; i < stepNumber; i++) {
+        if (!completedSteps.has(i)) return false;
+      }
+      return true;
+    }
+
+    function getNextRequiredStep() {
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        if (!completedSteps.has(i)) return i;
+      }
+      return null;
+    }
+
+    function showLockToast(requiredStep) {
+      const toast = document.getElementById('lockToast');
+      const msg = document.getElementById('lockToastMsg');
+      const btn = document.getElementById('lockToastJumpBtn');
+      if (!toast || !msg || !btn) return;
+
+      msg.textContent = `Mache zuerst Schritt ${requiredStep}!`;
+      btn.textContent = `Zu Schritt ${requiredStep} ↑`;
+
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      if (lockToastTimer) clearTimeout(lockToastTimer);
+      lockToastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    function scrollToNextStep() {
+      const nextStep = getNextRequiredStep();
+      const target = nextStep
+        ? document.getElementById(`step-card-${nextStep}`)
+        : document.getElementById('sektion-tresor-abschluss');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      const toast = document.getElementById('lockToast');
+      if (toast) {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }
+    }
+
+    function notifyLockedCard(stepNumber) {
+      const card = document.getElementById(`step-card-${stepNumber}`);
+      if (card) {
+        card.classList.remove('is-shaking');
+        void card.offsetWidth;
+        card.classList.add('is-shaking');
+        setTimeout(() => card.classList.remove('is-shaking'), 400);
+      }
+      const nextStep = getNextRequiredStep() || (stepNumber - 1);
+      showLockToast(nextStep);
+    }
+
+    function updateStepLockStates(newlyUnlockedStep = null) {
+      const nextStep = getNextRequiredStep();
+
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        const card = document.getElementById(`step-card-${i}`);
+        if (!card) continue;
+        const checkbox = card.querySelector('.step-checkbox');
+        const unlocked = isStepUnlocked(i);
+        const completed = completedSteps.has(i);
+        const isCurrent = (i === nextStep);
+
+        card.classList.toggle('is-completed', completed);
+        card.classList.toggle('is-locked', !unlocked);
+        card.classList.toggle('is-current', isCurrent);
+
+        if (checkbox) {
+          checkbox.checked = completed;
+          checkbox.disabled = !unlocked;
+        }
+
+        // Sperr-Overlay verwalten
+        let overlay = card.querySelector('.step-lock-overlay');
+        if (!unlocked) {
+          if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.className = 'step-lock-overlay';
+            overlay.setAttribute('role', 'button');
+            overlay.setAttribute('tabindex', '0');
+            overlay.innerHTML = `
+              <div class="step-lock-pill">
+                <span>🔒 Erst nach Schritt ${i - 1}</span>
+                <span class="step-lock-pill-sub">Erledige zuerst den vorigen Schritt</span>
+              </div>
+            `;
+            overlay.addEventListener('click', (e) => {
+              e.stopPropagation();
+              notifyLockedCard(i);
+            });
+            overlay.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                notifyLockedCard(i);
+              }
+            });
+            card.appendChild(overlay);
+          }
+        } else if (overlay) {
+          overlay.remove();
+        }
+
+        if (newlyUnlockedStep === i && unlocked) {
+          card.classList.remove('just-unlocked');
+          void card.offsetWidth;
+          card.classList.add('just-unlocked');
+          setTimeout(() => card.classList.remove('just-unlocked'), 600);
+        }
+      }
+
+      // Abschluss-Box direkt nach Schritt 10 aktualisieren
+      updateFinishSafeBox();
+    }
+
+    function updateFinishSafeBox() {
+      const allDone = completedSteps.size === TOTAL_STEPS;
+      const remaining = TOTAL_STEPS - completedSteps.size;
+      const badgeText = document.getElementById('safeFinishBadgeText');
+      const desc = document.getElementById('safeFinishDesc');
+      const btn = document.getElementById('safeFinishBtn');
+      const btnText = document.getElementById('safeFinishBtnText');
+
+      if (!btn || !btnText || !badgeText || !desc) return;
+
+      if (allDone) {
+        badgeText.textContent = '✓ Alle 10 Schritte erledigt!';
+        desc.textContent = 'Super gemacht! Dein Passwort-Tresor ist startklar – schließe ihn jetzt sicher ab!';
+        btn.className = 'bg-white text-fg-petrol hover:bg-fg-petrolLight font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-md hover:shadow-xl transition transform hover:-translate-y-0.5 inline-flex items-center gap-2 cursor-pointer';
+        btnText.textContent = '🔒 Tresor abschließen & Passwort-Führerschein fertig!';
+      } else {
+        badgeText.textContent = 'Erst nach Schritt 10 freigeschaltet';
+        desc.textContent = 'Arbeite zuerst alle 10 Schritte der Reihe nach ab. Sobald Schritt 10 erledigt ist, schließt sich dein digitaler Passwort-Tresor!';
+        btn.className = 'bg-white/20 text-white/90 border border-white/30 font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-sm transition inline-flex items-center gap-2 cursor-not-allowed';
+        btnText.textContent = `🔒 Noch ${remaining} ${remaining === 1 ? 'Schritt' : 'Schritte'} bis zum Abschließen`;
+      }
+    }
+
+    function handleFinishSafeClick() {
+      if (completedSteps.size < TOTAL_STEPS) {
+        const nextStep = getNextRequiredStep() || 1;
+        showLockToast(nextStep);
+        return;
+      }
+      openHappyScreen();
+    }
+
+    function toggleStep(stepNumber, isChecked) {
+      // Sperre prüfen: Nächster Schritt erst erlaubt, wenn der vorige erledigt ist
+      if (isChecked && !isStepUnlocked(stepNumber)) {
+        const card = document.getElementById(`step-card-${stepNumber}`);
+        const checkbox = card ? card.querySelector('.step-checkbox') : null;
+        if (checkbox) checkbox.checked = false;
+        notifyLockedCard(stepNumber);
+        return;
+      }
+
+      let newlyUnlocked = null;
+
+      if (isChecked) {
+        const wasAlreadyDone = completedSteps.has(stepNumber);
+        completedSteps.add(stepNumber);
+        if (!wasAlreadyDone && stepNumber < TOTAL_STEPS) {
+          newlyUnlocked = stepNumber + 1;
+        }
+      } else {
+        // Wenn ein früherer Schritt zurückgenommen wird, werden alle nachfolgenden ebenfalls zurückgesetzt & wieder gesperrt
+        for (let i = stepNumber; i <= TOTAL_STEPS; i++) {
+          completedSteps.delete(i);
+        }
+      }
+
+      updateStepLockStates(newlyUnlocked);
+      updateProgressUI();
+
+      // Direkt nach Schritt 10: Safe-Schließ-Animation starten
+      if (isChecked && stepNumber === TOTAL_STEPS && completedSteps.size === TOTAL_STEPS) {
+        setTimeout(() => openHappyScreen(), 320);
+      }
+    }
+
+    function updateProgressUI() {
+      const count = completedSteps.size;
+      const percent = Math.round((count / TOTAL_STEPS) * 100);
+
+      document.getElementById('progressPercentBadge').textContent = `${percent}%`;
+      document.getElementById('progressCounterText').textContent = `${count} / ${TOTAL_STEPS} erledigt`;
+      document.getElementById('progressBarFill').style.width = `${percent}%`;
+
+      const toggleBtn = document.getElementById('toggleAllBtn');
+      if (count === TOTAL_STEPS) {
+        toggleBtn.innerHTML = `<span>Zurücksetzen</span>`;
+      } else {
+        toggleBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>Alle abhaken</span>`;
+      }
+    }
+
+    function toggleAllSteps() {
+      const shouldCheckAll = completedSteps.size < TOTAL_STEPS;
+      if (shouldCheckAll) {
+        for (let i = 1; i <= TOTAL_STEPS; i++) {
+          completedSteps.add(i);
+        }
+      } else {
+        completedSteps.clear();
+      }
+      updateStepLockStates();
+      updateProgressUI();
+      if (shouldCheckAll) {
+        openHappyScreen();
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 2. SCHRITT 3: INTERAKTIVE KACHELN IN DER PASSWÖRTER-APP
+    // ---------------------------------------------------------------------
+    const vaultTiles = {
+      alle: '<strong class="text-fg-petrol">🔑 Alle:</strong> Hier landen alle deine gespeicherten Zugangsdaten für Websites &amp; Apps (z. B. itslearning, OneDrive und WebUntis).',
+      passkeys: '<strong class="text-teal-700">👤 Passkeys:</strong> Moderne digitale Schlüssel ohne klassisches Passwort (eher für später – in Klasse 5 noch selten nötig).',
+      codes: '<strong class="text-slate-800">🔢 Codes:</strong> Extra-Sicherheitscodes (Zwei-Faktor-Anmeldung) für bestimmte Internet-Konten.',
+      wlan: '<strong class="text-sky-700">🛜 WLAN:</strong> Hier speichert dein iPad WLAN-Netzwerke, mit denen du schon verbunden warst (z. B. euer WLAN zu Hause).',
+      sicherheit: '<strong class="text-amber-700">⚠️ Sicherheit:</strong> Deine Sicherheits-Ampel! Sie warnt dich, falls ein Passwort zu leicht zu erraten ist.',
+      geloescht: '<strong class="text-rose-700">🗑️ Gelöscht:</strong> Dein 30-Tage-Papierkorb! Wenn du aus Versehen ein Passwort löschst, kannst du es hier zurückholen.'
+    };
+
+    function inspectVaultTile(key) {
+      if (!isStepUnlocked(3)) { notifyLockedCard(3); return; }
+      Object.keys(vaultTiles).forEach(k => {
+        const el = document.getElementById(`tile-${k}`);
+        if (!el) return;
+        if (k === key) {
+          el.className = 'text-left bg-white p-2 rounded-xl shadow-sm border-2 border-fg-iosBlue transition';
+        } else {
+          el.className = 'text-left bg-white p-2 rounded-xl shadow-sm border border-slate-200 hover:border-fg-petrol transition';
+        }
+      });
+      document.getElementById('vaultTileInfo').innerHTML = vaultTiles[key];
+      toggleStep(3, true);
+    }
+
+    // ---------------------------------------------------------------------
+    // 3. SCHRITT 7: TABS & DEMO-PASSWORT ANZEIGEN
+    // ---------------------------------------------------------------------
+    let demoPwVisible = false;
+
+    function switchStep7Tab(tab) {
+      if (!isStepUnlocked(7)) { notifyLockedCard(7); return; }
+      const btnLookup = document.getElementById('step7TabLookup');
+      const btnAdd = document.getElementById('step7TabAdd');
+      const contentLookup = document.getElementById('step7ContentLookup');
+      const contentAdd = document.getElementById('step7ContentAdd');
+
+      if (tab === 'lookup') {
+        btnLookup.className = 'py-1.5 rounded-lg bg-white shadow-sm text-slate-900 font-bold transition';
+        btnAdd.className = 'py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        contentLookup.classList.remove('hidden');
+        contentAdd.classList.add('hidden');
+      } else {
+        btnAdd.className = 'py-1.5 rounded-lg bg-white shadow-sm text-slate-900 font-bold transition';
+        btnLookup.className = 'py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        contentAdd.classList.remove('hidden');
+        contentLookup.classList.add('hidden');
+      }
+    }
+
+    function revealDemoPassword() {
+      if (!isStepUnlocked(7)) { notifyLockedCard(7); return; }
+      demoPwVisible = !demoPwVisible;
+      const display = document.getElementById('demoPasswordDisplay');
+      const btnLabel = document.getElementById('demoPasswordBtnLabel');
+      if (demoPwVisible) {
+        display.textContent = 'Wolke-Tiger-42!';
+        display.classList.add('text-fg-petrol');
+        btnLabel.textContent = 'Verbergen';
+      } else {
+        display.textContent = '••••••••••••';
+        display.classList.remove('text-fg-petrol');
+        btnLabel.textContent = 'Anzeigen';
+      }
+      toggleStep(7, true);
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. ELTERN-AKKORDEON
+    // ---------------------------------------------------------------------
+    function toggleParentsAccordion() {
+      const body = document.getElementById('parentsAccordionBody');
+      const arrow = document.getElementById('parentsAccordionArrow');
+      body.classList.toggle('hidden');
+      arrow.classList.toggle('rotate-180');
+    }
+
+    // ---------------------------------------------------------------------
+    // 5. MODUL A: INTERAKTIVER PASSWORT-STÄRKE-TESTER
+    // ---------------------------------------------------------------------
+    const wordPool = [
+      'Wolke', 'Tiger', 'Pizza', 'Rakete', 'Kaktus', 'Delfin', 'Pudding', 'Drache',
+      'Komet', 'Bretzel', 'Panda', 'Gitarre', 'Keks', 'Vulkan', 'Pirat', 'Mango',
+      'Roboter', 'Regenbogen', 'Schildkroete', 'Fuchs', 'Eisbaer', 'Kompass', 'Laterne', 'Schnee'
+    ];
+    const commonTraps = ['1234', '12345', '123456', 'passwort', 'password', 'qwertz', 'qwerty', 'admin', 'frauenlob', 'schule', 'hallo', 'test'];
+
+    function generateFourWordIdea() {
+      const shuffled = [...wordPool].sort(() => 0.5 - Math.random());
+      const picked = shuffled.slice(0, 4);
+      const num = Math.floor(Math.random() * 90) + 10;
+      const syms = ['!', '?', '#', '*', '+'];
+      const sym = syms[Math.floor(Math.random() * syms.length)];
+      const idea = `${picked.join('-')}${num}${sym}`;
+      const input = document.getElementById('pwTesterInput');
+      input.value = idea;
+      evaluatePassword();
+    }
+
+    function clearPasswordTester() {
+      document.getElementById('pwTesterInput').value = '';
+      evaluatePassword();
+    }
+
+    function setCheckState(id, passed, hasInput) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const icon = el.querySelector('span:first-child');
+      if (!hasInput) {
+        el.className = 'flex items-center gap-2 text-slate-500';
+        icon.textContent = '○';
+      } else if (passed) {
+        el.className = 'flex items-center gap-2 text-fg-success font-semibold';
+        icon.textContent = '✓';
+      } else {
+        el.className = 'flex items-center gap-2 text-fg-warn';
+        icon.textContent = '✗';
+      }
+    }
+
+    function evaluatePassword() {
+      const val = document.getElementById('pwTesterInput').value;
+      const bar = document.getElementById('pwStrengthBar');
+      const label = document.getElementById('pwStrengthLabel');
+      const hint = document.getElementById('pwFeedbackHint');
+
+      if (!val) {
+        ['check-len', 'check-case', 'check-num', 'check-sym', 'check-trap'].forEach(id => setCheckState(id, false, false));
+        bar.style.width = '0%';
+        bar.className = 'h-full bg-slate-300 transition-all duration-300 rounded-full';
+        label.textContent = 'Tippe ein Fantasie-Passwort ein …';
+        label.className = 'text-slate-500';
+        hint.textContent = 'Tipp: Probiere erst mal ein ganz kurzes Wort wie „123456“ und danach eine 4-Wörter-Kombination!';
+        return;
+      }
+
+      const hasLen = val.length >= 12;
+      const hasCase = /[a-zäöü]/.test(val) && /[A-ZÄÖÜ]/.test(val);
+      const hasNum = /[0-9]/.test(val);
+      const hasSym = /[^a-zA-Z0-9äöüÄÖÜß\s]/.test(val);
+      const lower = val.toLowerCase();
+      const noTrap = !commonTraps.some(trap => lower.includes(trap));
+
+      setCheckState('check-len', hasLen, true);
+      setCheckState('check-case', hasCase, true);
+      setCheckState('check-num', hasNum, true);
+      setCheckState('check-sym', hasSym, true);
+      setCheckState('check-trap', noTrap, true);
+
+      let score = [hasLen, hasCase, hasNum, hasSym, noTrap].filter(Boolean).length;
+      if (!noTrap) score = Math.min(score, 2);
+      if (val.length < 6) score = 1;
+
+      if (score <= 1) {
+        bar.style.width = '20%';
+        bar.className = 'h-full bg-fg-warn transition-all duration-300 rounded-full';
+        label.textContent = '🔴 Sehr schwach – leicht zu knacken!';
+        label.className = 'text-fg-warn';
+        hint.textContent = 'Dieses Passwort wäre in Sekunden erraten. Mach es viel länger (mind. 12 Zeichen) und kombiniere lustige Wörter!';
+      } else if (score === 2 || score === 3) {
+        bar.style.width = '55%';
+        bar.className = 'h-full bg-amber-500 transition-all duration-300 rounded-full';
+        label.textContent = '🟠 Geht so – da geht noch mehr!';
+        label.className = 'text-amber-600';
+        hint.textContent = 'Schon besser! Ergänze noch die fehlenden roten Punkte rechts (z. B. Länge, Zahl oder Sonderzeichen).';
+      } else if (score === 4) {
+        bar.style.width = '80%';
+        bar.className = 'h-full bg-sky-500 transition-all duration-300 rounded-full';
+        label.textContent = '🔵 Stark – fast perfekt!';
+        label.className = 'text-sky-600';
+        hint.textContent = 'Richtig gut! Noch ein letztes grünes Häkchen, dann hast du das Tresor-Profi-Level erreicht.';
+      } else {
+        bar.style.width = '100%';
+        bar.className = 'h-full bg-fg-success transition-all duration-300 rounded-full';
+        label.textContent = '🟢 Tresor-Profi! Super sicher!';
+        label.className = 'text-fg-success';
+        hint.textContent = 'Genial! Alle 5 Profi-Checks erfüllt – so ein Passwort ist extrem schwer zu knacken.';
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 6. MODUL B: MINI-QUIZ „PASSWORT-FÜHRERSCHEIN“
+    // ---------------------------------------------------------------------
+    const quizQuestions = [
+      {
+        q: '1. Dein Banknachbar hat sein itslearning-Passwort vergessen und fragt nach deinem Login. Was machst du?',
+        options: [
+          { text: 'Ich schicke ihm mein Passwort kurz per AirDrop.', correct: false, fb: 'Auf keinen Fall! Schul-Passwörter bleiben immer geheim – auch bei besten Freunden.' },
+          { text: 'Ich sage freundlich Nein – er meldet sich bei der Lehrkraft oder schaut in seiner eigenen Passwörter-App nach.', correct: true, fb: 'Goldrichtig! Niemand außer dir (und deinen Eltern als Hilfe) darf dein Passwort kennen.' }
+        ]
+      },
+      {
+        q: '2. Du hast beim Start der Passwörter-App aus Versehen auf „Später“ getippt. Wo schaltest du es wieder ein?',
+        options: [
+          { text: 'Einstellungen → Allgemein → Automatisch ausfüllen & Passwörter', correct: true, fb: 'Perfekt! Dort schaltest du beide Schalter auf Grün und dein Tresor funktioniert wieder.' },
+          { text: 'Das geht nie wieder – man muss das ganze iPad löschen.', correct: false, fb: 'Keine Sorge! In Einstellungen → Allgemein → Automatisch ausfüllen & Passwörter kannst du es jederzeit einschalten.' }
+        ]
+      },
+      {
+        q: '3. Welches dieser drei Fantasie-Passwörter ist am sichersten?',
+        options: [
+          { text: 'Lina2015', correct: false, fb: 'Zu kurz und zu leicht zu erraten, weil Name und Geburtsjahr drinstehen!' },
+          { text: 'Giraffe-Pizza-Mond-Keks4!', correct: true, fb: 'Super! 4 zufällige Wörter, lang, Groß-/Kleinbuchstaben, Zahl und Sonderzeichen.' },
+          { text: '1234567890', correct: false, fb: 'Das ist die häufigste Passwort-Falle überhaupt – in unter einer Sekunde erraten!' }
+        ]
+      },
+      {
+        q: '4. Wohin gehört dein Zettel mit den Schul-Zugangsdaten (itslearning, WebUntis, OneDrive)?',
+        options: [
+          { text: 'Direkt in die iPad-Hülle, damit ich ihn immer dabeihabe.', correct: false, fb: 'Gefährlich! Wenn das iPad mal verloren geht, hätte jeder sofort alle deine Zugänge.' },
+          { text: 'Sicher zu Hause bei meinen Eltern (als Reserve, falls das iPad mal kaputtgeht).', correct: true, fb: 'Genau richtig! In der Schule hilft dir dein Passwort-Tresor, und zu Hause liegt die sichere Reserve.' }
+        ]
+      }
+    ];
+
+    const quizAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      quizQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3';
+
+        const chosenIdx = quizAnswers[qIdx];
+        let optionsHtml = '';
+        item.options.forEach((opt, oIdx) => {
+          let btnClass = 'w-full text-left text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border-2 transition font-medium ';
+          if (chosenIdx === undefined) {
+            btnClass += 'bg-white border-slate-200 hover:border-fg-petrol text-slate-800';
+          } else if (oIdx === chosenIdx && opt.correct) {
+            btnClass += 'bg-fg-successBg border-fg-success text-emerald-900 font-bold';
+          } else if (oIdx === chosenIdx && !opt.correct) {
+            btnClass += 'bg-fg-warnBg border-fg-warn text-red-900 font-bold';
+          } else if (opt.correct) {
+            btnClass += 'bg-white border-fg-success/50 text-emerald-800';
+          } else {
+            btnClass += 'bg-slate-100 border-slate-200 text-slate-400';
+          }
+
+          optionsHtml += `
+            <button type="button" onclick="answerQuiz(${qIdx}, ${oIdx})" class="${btnClass}">
+              ${opt.text}
+            </button>
+          `;
+        });
+
+        let feedbackHtml = '';
+        if (chosenIdx !== undefined) {
+          const chosenOpt = item.options[chosenIdx];
+          feedbackHtml = `
+            <div class="text-xs p-2.5 rounded-lg ${chosenOpt.correct ? 'bg-fg-successBg text-emerald-900 border border-fg-success/30' : 'bg-fg-warnBg text-red-900 border border-fg-warn/30'}">
+              <strong>${chosenOpt.correct ? '✓ Richtig!' : '✗ Nicht ganz:'}</strong> ${chosenOpt.fb}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="font-bold text-slate-900 text-xs sm:text-sm mb-2.5 leading-snug">${item.q}</div>
+            <div class="space-y-2">${optionsHtml}</div>
+          </div>
+          ${feedbackHtml}
+        `;
+        container.appendChild(card);
+      });
+
+      const correctCount = Object.entries(quizAnswers).filter(([qIdx, oIdx]) => quizQuestions[qIdx].options[oIdx].correct).length;
+      const badge = document.getElementById('quizScoreBadge');
+      badge.textContent = `${correctCount} / ${quizQuestions.length} richtig`;
+      if (correctCount === quizQuestions.length) {
+        badge.className = 'font-mono text-xs font-bold bg-fg-success text-white px-3 py-1.5 rounded-full shadow-sm';
+      } else {
+        badge.className = 'font-mono text-xs font-bold bg-fg-petrolLight text-fg-petrol px-3 py-1.5 rounded-full border border-fg-petrol/20';
+      }
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+      renderQuiz();
+    }
+
+    // ---------------------------------------------------------------------
+    // 7. ENDANIMATION: SAFE SCHLIESSEN & SLOGAN „safe.“
+    // ---------------------------------------------------------------------
+    let safeTimers = [];
+
+    function clearSafeTimers() {
+      safeTimers.forEach(t => clearTimeout(t));
+      safeTimers = [];
+    }
+
+    // Dezenter mechanischer Safe-Sound (Web Audio API, 100 % offline, fehlerresistent)
+    function playSafeSoundEffect(phase) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!window._fgAudioCtx) {
+          window._fgAudioCtx = new AudioCtx();
+        }
+        const ctx = window._fgAudioCtx;
+        if (ctx.state === 'suspended') {
+          ctx.resume();
+        }
+        const now = ctx.currentTime;
+
+        if (phase === 'thud') {
+          // Dumpfes, sattes Tür-Zuklappen
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(125, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } else if (phase === 'lock') {
+          // Metallisches Einrasten + kurzer positiver Bestätigungs-Ton
+          const clickOsc = ctx.createOscillator();
+          const clickGain = ctx.createGain();
+          clickOsc.type = 'square';
+          clickOsc.frequency.setValueAtTime(520, now);
+          clickOsc.frequency.exponentialRampToValueAtTime(180, now + 0.05);
+          clickGain.gain.setValueAtTime(0.06, now);
+          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          clickOsc.connect(clickGain);
+          clickGain.connect(ctx.destination);
+          clickOsc.start(now);
+          clickOsc.stop(now + 0.07);
+
+          const chimeOsc = ctx.createOscillator();
+          const chimeGain = ctx.createGain();
+          chimeOsc.type = 'sine';
+          chimeOsc.frequency.setValueAtTime(659.25, now + 0.05); // E5
+          chimeOsc.frequency.setValueAtTime(880, now + 0.14);    // A5
+          chimeGain.gain.setValueAtTime(0.001, now);
+          chimeGain.gain.linearRampToValueAtTime(0.09, now + 0.07);
+          chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          chimeOsc.connect(chimeGain);
+          chimeGain.connect(ctx.destination);
+          chimeOsc.start(now + 0.04);
+          chimeOsc.stop(now + 0.44);
+        }
+      } catch (e) {
+        // Audio optional – bei Einschränkungen einfach lautlos weiterlaufen
+      }
+    }
+
+    function openHappyScreen() {
+      const modal = document.getElementById('happyScreenModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      playSafeCloseAnimation();
+    }
+
+    function closeHappyScreen() {
+      clearSafeTimers();
+      const modal = document.getElementById('happyScreenModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function playSafeCloseAnimation() {
+      clearSafeTimers();
+
+      const body = document.getElementById('safeBody');
+      const door = document.getElementById('safeDoor');
+      const wheel = document.getElementById('safeWheel');
+      const glow = document.getElementById('safeGlow');
+      const slogan = document.getElementById('safeSlogan');
+      const pill = document.getElementById('safeStatusPill');
+
+      // 1. Alles sauber in den offenen Ausgangszustand zurücksetzen
+      body.classList.remove('is-impact');
+      door.classList.remove('is-closing', 'is-locked');
+      wheel.classList.remove('is-spinning');
+      glow.classList.remove('is-active');
+      slogan.classList.remove('is-visible');
+      pill.classList.remove('is-visible');
+
+      // Reflow erzwingen, damit CSS-Animationen zuverlässig neu starten
+      void door.offsetWidth;
+
+      // 2. Kurzer Moment zum Blick in den offenen Tresor, dann schwingt die Tür zu
+      safeTimers.push(setTimeout(() => {
+        door.classList.add('is-closing');
+      }, 260));
+
+      // 3. Tür fällt satt ins Schloss (kleiner Impact-Ruck) & Handrad dreht zu
+      safeTimers.push(setTimeout(() => {
+        body.classList.add('is-impact');
+        wheel.classList.add('is-spinning');
+        playSafeSoundEffect('thud');
+      }, 860));
+
+      // 4. Riegel fahren aus, LED springt auf Grün, Glanzstreifen + Slogan „safe.“
+      safeTimers.push(setTimeout(() => {
+        door.classList.add('is-locked');
+        glow.classList.add('is-active');
+        pill.classList.add('is-visible');
+        slogan.classList.add('is-visible');
+        playSafeSoundEffect('lock');
+      }, 1420));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStepLockStates();
+      updateProgressUI();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
