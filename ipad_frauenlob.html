@@ -929,7 +929,7 @@
                 <span class="path-title">Option A: Mit privater Apple-ID (Schnellstart & iCloud)</span>
                 <span class="path-tag">Empfohlen · 1 Woche Heim-Umzug</span>
               </div>
-              <p class="path-desc">Alle Apps, Goodnotes-Ordner, Fotos und Einstellungen ziehen automatisch um. Funktioniert auch, wenn dein 5-GB-Speicher voll ist – oder du dir kurz für den Umzug eine kostenlose Apple-ID erstellst.</p>
+              <p class="path-desc">Alle deine Daten (z. B. Goodnotes-Ordner, Fotos und Einstellungen) ziehen automatisch um – die benötigten Apps lädst du anschließend über den <b>Studentstore (Schüler-App)</b> manuell neu herunter. Funktioniert auch, wenn dein 5-GB-Speicher voll ist – oder du dir kurz für den Umzug eine kostenlose Apple-ID erstellst.</p>
             </div>
 
             <div class="path-option" onclick="selectPath('airdrop')">
@@ -937,7 +937,7 @@
                 <span class="path-title">Option B: Ohne Apple-ID per AirDrop</span>
                 <span class="path-tag neutral">Ohne Konto · Direkt-Transfer</span>
               </div>
-              <p class="path-desc">Das neue iPad installiert alle Schul-Apps über Jamf School automatisch neu. Du überträgst anschließend dein Goodnotes-Backup, Dateien und Fotos kabellos per AirDrop.</p>
+              <p class="path-desc">Du richtest das neue iPad ohne Konto ein, lädst deine benötigten Apps manuell über den <b>Studentstore (Schüler-App)</b> neu herunter und überträgst anschließend dein Goodnotes-Backup, Dateien und Fotos kabellos per AirDrop.</p>
             </div>
 
             <div class="path-option" onclick="selectPath('school')">
@@ -1152,9 +1152,23 @@
                 <div class="step-num">3</div>
                 <div class="step-content">
                   <strong>„Aus iCloud-Backup wiederherstellen“ wählen</strong>
-                  <p>Wähle unter „Apps & Daten“ dein soeben erstelltes iCloud-Backup aus. Das neue iPad lädt nun deine Daten und alle Schul-Apps herunter.</p>
+                  <p>Wähle unter „Apps & Daten“ dein soeben erstelltes iCloud-Backup aus. Dabei werden <b>alle deine Daten</b> (z. B. Fotos, Einstellungen und App-Daten) auf das neue iPad übertragen.</p>
                 </div>
               </div>
+
+              <div class="step-item">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                  <strong>Apps über den Studentstore manuell neu herunterladen</strong>
+                  <p>Öffne nach der Übertragung auf dem neuen iPad den <b>Studentstore (Schüler-App)</b> und lade dort alle benötigten Apps (z. B. <b>Goodnotes</b> und deine Unterrichts-Apps) erneut manuell auf das Tablet herunter.</p>
+                  <span class="ui-path">Studentstore (Schüler-App) → Meine Ressourcen → Apps → ABRUFEN</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>Hinweis zu deinen Apps nach dem Umzug</strong>
+              Beim Übertragen vom alten auf das neue Tablet werden zwar <b>alle deine Daten</b> übertragen, die <b>Apps selbst</b> müssen jedoch über den <b>Studentstore (Schüler-App)</b> noch einmal manuell neu auf das Tablet heruntergeladen werden. Sobald die Apps installiert sind, stehen dir deine übertragenen Daten wieder wie gewohnt zur Verfügung.
             </div>
 
             <details>
@@ -1166,7 +1180,7 @@
               <div class="gatekeeper-title">Pflicht-Kontrolle auf dem neuen iPad</div>
               <label class="check-row">
                 <input type="checkbox" class="gate-check">
-                <span>Das neue iPad ist fertig eingerichtet und alle Schul-Apps wurden über Jamf geladen.</span>
+                <span>Das neue iPad ist fertig eingerichtet, meine Daten wurden übertragen und ich habe alle benötigten Apps manuell über den <b>Studentstore</b> neu heruntergeladen.</span>
               </label>
               <label class="check-row">
                 <input type="checkbox" class="gate-check">
@@ -1183,11 +1197,11 @@
           container.innerHTML = `
             <span class="badge">Phase 2 · Ohne Apple-ID (AirDrop)</span>
             <h1>Teil 2: Neues iPad starten & Daten per AirDrop senden</h1>
-            <p class="lead">Richte das neue iPad zunächst leer ein, damit Jamf School alle Schul-Apps installiert.</p>
+            <p class="lead">Richte das neue iPad zunächst leer ein, lade deine benötigten Apps über den Studentstore neu herunter und übertrage dann deine Daten per AirDrop.</p>
 
             <div class="callout warning">
               <strong>Stabiles WLAN & Ladekabel erforderlich</strong>
-              Verbinde beide Geräte mit einem stabilen WLAN und halte sie am Ladekabel, während die Schul-Apps geladen und Dateien per AirDrop übertragen werden.
+              Verbinde beide Geräte mit einem stabilen WLAN und halte sie am Ladekabel, während du deine Apps über den Studentstore lädst und Dateien per AirDrop überträgst.
             </div>
 
             <div class="step-list">
@@ -1202,8 +1216,9 @@
               <div class="step-item">
                 <div class="step-num">2</div>
                 <div class="step-content">
-                  <strong>Warten bis Goodnotes installiert ist</strong>
-                  <p>Nach wenigen Minuten im WLAN installiert Jamf automatisch alle Schul-Apps inkl. Goodnotes auf dem neuen iPad.</p>
+                  <strong>Apps über den Studentstore manuell neu herunterladen</strong>
+                  <p>Öffne nach der Einrichtung auf dem neuen iPad den <b>Studentstore (Schüler-App)</b> und lade dort alle benötigten Apps (insbesondere <b>Goodnotes</b>) manuell neu auf das Tablet herunter.</p>
+                  <span class="ui-path">Studentstore (Schüler-App) → Meine Ressourcen → Apps → ABRUFEN</span>
                 </div>
               </div>
 
@@ -1216,8 +1231,17 @@
               </div>
             </div>
 
+            <div class="callout">
+              <strong>Hinweis zu deinen Apps auf dem neuen Tablet</strong>
+              Auch wenn deine Daten übertragen werden, müssen alle benötigten Apps (wie Goodnotes und weitere Unterrichts-Apps) einmalig manuell über den <b>Studentstore (Schüler-App)</b> neu auf das neue Tablet heruntergeladen werden.
+            </div>
+
             <div class="gatekeeper-box">
               <div class="gatekeeper-title">Pflicht-Kontrolle auf dem neuen iPad</div>
+              <label class="check-row">
+                <input type="checkbox" class="gate-check">
+                <span>Ich habe alle benötigten Apps (inkl. Goodnotes) manuell über den <b>Studentstore</b> neu auf das Tablet heruntergeladen.</span>
+              </label>
               <label class="check-row">
                 <input type="checkbox" class="gate-check">
                 <span>Ich habe Goodnotes auf dem neuen iPad geöffnet: Alle meine Notizbücher und Ordner sind vollständig importiert.</span>
